@@ -1,0 +1,143 @@
+/*
+ * Structural layout primitives. Theme-neutral.
+ */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.section {
+  padding-block: var(--space-9);
+}
+
+.section--tight {
+  padding-block: var(--space-7);
+}
+
+.section--hero {
+  padding-block: var(--space-9) var(--space-9);
+  position: relative;
+  overflow: hidden;
+}
+
+.section--dark {
+  background: var(--surface-dark);
+  color: var(--text-on-dark);
+}
+
+.section--light {
+  background: var(--surface-page);
+  color: var(--text-primary);
+}
+
+.section--alt {
+  background: var(--surface-alt);
+  color: var(--text-primary);
+}
+
+.stack > * + * {
+  margin-top: var(--space-4);
+}
+
+.stack--lg > * + * {
+  margin-top: var(--space-6);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.grid--2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.grid--3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.grid--4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.grid--videos {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .grid--videos { grid-template-columns: repeat(3, 1fr); }
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.flow > * + * {
+  margin-top: var(--space-4);
+}
+
+.center-text {
+  text-align: center;
+}
+
+/* Eyebrow: a short teal rule, then the label. The rule echoes the
+ * squared corner of the mark; no ornament beyond that. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--text-micro);
+  font-weight: 650;
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+  color: var(--text-accent);
+  margin-bottom: var(--space-4);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.center-text .eyebrow,
+.cta-band .eyebrow {
+  justify-content: center;
+}
+
+.section--dark .eyebrow,
+.cta-band .eyebrow {
+  color: var(--text-accent-on-dark);
+}
+
+.section-title {
+  font-size: var(--text-h2);
+  margin-bottom: var(--space-4);
+}
+
+.section-lede {
+  max-width: 60ch;
+  color: var(--text-secondary);
+  font-size: var(--text-lede);
+  line-height: var(--leading-normal);
+}
+
+.center-text .section-lede {
+  margin-inline: auto;
+}
+
+.section--dark .section-lede {
+  color: var(--text-on-dark-muted);
+}
+
+/* Phones: less vertical space between sections. Last, so it wins. */
+@media (max-width: 720px) {
+  .section { padding-block: var(--space-8); }
+  .section--hero { padding-block: var(--space-8) var(--space-8); }
+}

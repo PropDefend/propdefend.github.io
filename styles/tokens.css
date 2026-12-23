@@ -1,0 +1,168 @@
+/*
+ * Design tokens. Edit this file to re-theme the site.
+ * No selectors should appear here beyond :root.
+ *
+ * Source: PropDefend Brand Kit v1 (web/brand-tokens.css). The --pd-*
+ * brand values are the kit's; everything below them is derived.
+ * Contrast pairs checked (WCAG 2.2 AA, normal text needs 4.5:1):
+ *   ink on white 14.6, ink on warm white 13.6
+ *   teal on white 5.06, teal on warm white 4.70, white on teal 5.06
+ *   text-secondary on white 6.6, on warm white 6.1
+ *   accent on ink 7.3, warm white on ink 13.6, on-dark-muted on ink 7.9
+ *   teal on teal-tint 4.40: icons only (non-text needs 3:1), never text
+ *
+ * Dark mode follows the visitor's device setting. Only the role tokens
+ * change (block at the end); components never use a --pd-* value for a
+ * surface or text that must follow the mode.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* ── Brand (kit) ───────────────────────────────────────────────── */
+  --pd-ink:         #142B3A;
+  --pd-teal:        #007C78;
+  --pd-warm-white:  #F7F7F1;
+  --pd-white:       #FFFFFF;
+  --pd-dark-accent: #55C9BE;   /* teal replacement on ink surfaces */
+
+  /* ── Supporting ────────────────────────────────────────────────── */
+  --pd-teal-hover:  #005F5B;   /* kit */
+  --pd-teal-tint:   #E5F2F0;   /* icon tiles */
+  --pd-ink-raised:  #1B3747;   /* cards on ink */
+  --pd-ink-deep:    #0F2230;   /* footer */
+
+  /* ── Surfaces ──────────────────────────────────────────────────── */
+  --surface-page:        var(--pd-white);
+  --surface-alt:         var(--pd-warm-white);
+  --surface-card:        var(--pd-white);
+  --surface-dark:        var(--pd-ink);
+  --surface-dark-raised: var(--pd-ink-raised);
+  --surface-footer:      var(--pd-ink-deep);
+  --surface-header:      rgba(255, 255, 255, 0.94);
+
+  /* ── Text ──────────────────────────────────────────────────────── */
+  --text-primary:        var(--pd-ink);
+  --text-secondary:      #4D6066;
+  --text-on-dark:        var(--pd-warm-white);
+  --text-on-dark-muted:  #AFC2C6;
+  --text-accent:         var(--pd-teal);
+  --text-accent-on-dark: var(--pd-dark-accent);
+
+  /* ── Actions ───────────────────────────────────────────────────── */
+  --action-primary:       var(--pd-teal);
+  --action-primary-hover: var(--pd-teal-hover);
+  --action-on-primary:    var(--pd-white);
+  --action-glow:          0 6px 18px rgba(0, 124, 120, 0.22);
+
+  /* ── Accent details ────────────────────────────────────────────── */
+  --accent-tint:  var(--pd-teal-tint);          /* icon tiles, ticks */
+  --accent-line:  rgba(0, 124, 120, 0.45);      /* perimeter, open cards */
+  --grid-line:    rgba(20, 43, 58, 0.055);
+  --alert:        #B45309;                      /* flagged sign-in */
+  --alert-tint:   #FDF0DF;
+  --icon-check:   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%23007C78' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --icon-check-on-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%2355C9BE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+
+  /* ── Borders & effects ─────────────────────────────────────────── */
+  --border-light:  #D6E2DE;
+  --border-strong: #B9CBC6;
+  --border-dark:   #35525D;
+  --shadow-soft:   0 1px 2px rgba(20, 43, 58, 0.06), 0 4px 12px rgba(20, 43, 58, 0.05);
+  --shadow-lift:   0 2px 4px rgba(20, 43, 58, 0.06), 0 16px 32px rgba(20, 43, 58, 0.10);
+
+  /* ── Typography ────────────────────────────────────────────────── */
+  /* System sans: Segoe UI Variable on Windows, SF Pro on Apple. No
+   * web font download, no layout shift. */
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --text-display: clamp(2.4rem, 3.4vw + 1.2rem, 4rem);
+  --text-h1:      clamp(2.05rem, 2.6vw + 1rem, 3.25rem);
+  --text-h2:      clamp(1.6rem, 1.7vw + 1rem, 2.4rem);
+  --text-h3:      clamp(1.15rem, 0.7vw + 0.95rem, 1.4rem);
+  --text-h4:      clamp(1.05rem, 0.4vw + 0.92rem, 1.15rem);
+  --text-body:    clamp(1rem, 0.25vw + 0.94rem, 1.0625rem);
+  --text-lede:    clamp(1.075rem, 0.45vw + 0.98rem, 1.25rem);
+  --text-small:   0.875rem;
+  --text-micro:   0.78rem;
+
+  --leading-tight:  1.12;
+  --leading-snug:   1.3;
+  --leading-normal: 1.6;
+  --leading-loose:  1.75;
+
+  --tracking-tight: -0.022em;
+  --tracking-wide:   0.04em;
+  --tracking-micro:  0.12em;
+
+  /* ── Spacing (8-pt scale) ──────────────────────────────────────── */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.5rem;
+  --space-6:  2rem;
+  --space-7:  3rem;
+  --space-8:  4rem;
+  --space-9:  6rem;
+  --space-10: 7.5rem;
+
+  /* ── Radius ────────────────────────────────────────────────────── */
+  /* Squared, like the mark: small radii, no pill-shaped controls. */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* ── Motion ────────────────────────────────────────────────────── */
+  --ease-out:  cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-quick: 150ms;
+  --dur-normal: 240ms;
+  --dur-slow:  420ms;
+
+  /* ── Layout ────────────────────────────────────────────────────── */
+  --container-max:    1200px;
+  --container-narrow: 820px;
+  --nav-height:       72px;
+  --z-nav:    100;
+  --z-overlay: 500;
+  --z-modal:  1000;
+}
+
+/* ── Dark mode ─────────────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-page:        #10222E;
+    --surface-alt:         #142B3A;
+    --surface-card:        #1B3747;
+    --surface-dark:        #0B1922;
+    --surface-dark-raised: #152C3A;
+    --surface-footer:      #08131A;
+    --surface-header:      rgba(16, 34, 46, 0.94);
+
+    --text-primary:        var(--pd-warm-white);
+    --text-secondary:      #AFC2C6;
+    --text-accent:         var(--pd-dark-accent);
+
+    --action-primary:       var(--pd-dark-accent);
+    --action-primary-hover: #7AD9D0;
+    --action-on-primary:    var(--pd-ink);
+    --action-glow:          none;
+
+    --border-light:  #2C4A58;
+    --border-strong: #4A6A77;
+    --border-dark:   #2C4A58;
+    --shadow-soft:   0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-lift:   0 16px 32px rgba(0, 0, 0, 0.32);
+
+    --accent-tint:  rgba(85, 201, 190, 0.14);
+    --accent-line:  rgba(85, 201, 190, 0.5);
+    --grid-line:    rgba(247, 247, 241, 0.045);
+    --alert:        #F2B25C;
+    --alert-tint:   #3A2F20;
+    --icon-check:   var(--icon-check-on-dark);
+  }
+}

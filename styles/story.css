@@ -1,0 +1,132 @@
+/*
+ * "How it works" scene. The scene's state is [data-step] on .story,
+ * 1 to 5; scripts/story.js moves it as the reader scrolls. Without
+ * JavaScript it stays on step 5, which shows the finished picture.
+ * With reduced motion the states change with no movement (base.css).
+ */
+
+.story {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.story__stage {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 2;
+  align-self: start;
+  padding-block: var(--space-3);
+  background: var(--surface-page);
+}
+.section--alt .story__stage { background: var(--surface-alt); }
+
+.story__scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 44vh;
+  background: var(--surface-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+}
+
+.story__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.story__step {
+  margin: 0;
+  padding: var(--space-6) 0;
+  min-height: 46vh;
+}
+.story__step:last-child { min-height: 0; }
+
+.story__num {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-4);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: background-color var(--dur-normal), border-color var(--dur-normal), color var(--dur-normal);
+}
+.story__step.is-current .story__num {
+  background: var(--action-primary);
+  border-color: var(--action-primary);
+  color: var(--action-on-primary);
+}
+.story__step h3 { font-size: var(--text-h2); margin-bottom: var(--space-3); }
+.story__step p { color: var(--text-secondary); font-size: var(--text-lede); margin-bottom: var(--space-3); }
+.story__step p:last-child { margin-bottom: 0; }
+
+@media (min-width: 900px) {
+  .story {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: var(--space-8);
+  }
+  .story__stage { top: calc(var(--nav-height) + 8vh); padding: 0; }
+  .story__scene { max-height: 72vh; }
+  .story__step {
+    min-height: 68vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .story__step:last-child { min-height: 68vh; }
+}
+
+/* ── Drawing ─────────────────────────────────────────────────────── */
+.sc-line   { fill: none; stroke: var(--border-strong); stroke-width: 2; }
+.sc-ink    { fill: none; stroke: var(--text-primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sc-paper  { fill: var(--surface-page); stroke: var(--border-strong); stroke-width: 2; }
+.sc-soft   { fill: var(--accent-tint); }
+.sc-fill   { fill: var(--text-accent); }
+.sc-person { fill: var(--text-secondary); }
+.sc-text   { fill: var(--text-primary); font: 600 17px var(--font-sans); text-anchor: middle; }
+.sc-small  { fill: var(--text-secondary); font: 500 14px var(--font-sans); }
+.sc-alert  { fill: var(--alert-tint); stroke: var(--alert); stroke-width: 2; }
+.sc-alert-text { fill: var(--alert); font: 700 15px var(--font-sans); }
+
+.sc-doc, .sc-hub, .sc-person-g, .sc-link, .sc-mail, .sc-laptop, .sc-on, .sc-alert-g, .sc-review {
+  transition: opacity 500ms var(--ease-out), transform 700ms var(--ease-out);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sc-sign, .sc-perimeter { transition: stroke-dashoffset 1100ms var(--ease-out); }
+
+/* Step 1: the agreement is signed. */
+.sc-sign { stroke: var(--text-accent); stroke-dasharray: 1; stroke-dashoffset: 0; }
+.story[data-step="0"] .sc-sign { stroke-dashoffset: 1; }
+.story:not([data-step="0"], [data-step="1"]) .sc-doc { opacity: 0; transform: translateY(-24px) scale(0.7); }
+
+/* Step 2: the company and its people appear. */
+.story:is([data-step="0"], [data-step="1"]) :is(.sc-hub, .sc-person-g, .sc-link) { opacity: 0; }
+.story:is([data-step="0"], [data-step="1"]) .sc-hub { transform: scale(0.8); }
+.story:is([data-step="0"], [data-step="1"]) .sc-person-g { transform: translateY(12px); }
+.sc-d1 { transition-delay: 150ms; }
+.sc-d2 { transition-delay: 300ms; }
+.sc-d3 { transition-delay: 450ms; }
+
+/* Step 3: an email travels to each person and a laptop is ready. */
+.sc-mail { opacity: 0; transform: translate(calc(var(--dx) + 22px), calc(var(--dy) - 46px)); }
+.story:is([data-step="0"], [data-step="1"], [data-step="2"]) .sc-mail { transform: none; }
+.story[data-step="3"] .sc-mail { opacity: 1; }
+.story:is([data-step="0"], [data-step="1"], [data-step="2"]) .sc-laptop { opacity: 0; transform: translateY(10px); }
+
+/* Step 4: protection turns on and the perimeter closes. */
+.sc-perimeter { fill: none; stroke: var(--text-accent); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.story:is([data-step="0"], [data-step="1"], [data-step="2"], [data-step="3"]) .sc-perimeter { stroke-dashoffset: 1; }
+.story:is([data-step="0"], [data-step="1"], [data-step="2"], [data-step="3"]) .sc-on { opacity: 0; transform: scale(0.6); }
+
+/* Step 5: a strange sign-in is noticed, and a person looks at it. */
+.story:not([data-step="5"]) .sc-alert-g { opacity: 0; transform: translate(40px, -20px); }
+.story:not([data-step="5"]) .sc-review { opacity: 0; transform: translateY(10px); }
+.story[data-step="5"] .sc-review { transition-delay: 650ms; }
+
+/* Until the laptops appear, each person stands above their own label. */
+.story[data-step="2"] g.sc-person-g { transform: translateX(46px); }
