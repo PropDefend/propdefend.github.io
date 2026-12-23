@@ -81,52 +81,81 @@
 }
 
 /* ── Drawing ─────────────────────────────────────────────────────── */
-.sc-line   { fill: none; stroke: var(--border-strong); stroke-width: 2; }
-.sc-ink    { fill: none; stroke: var(--text-primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.sc-paper  { fill: var(--surface-page); stroke: var(--border-strong); stroke-width: 2; }
-.sc-soft   { fill: var(--accent-tint); }
-.sc-fill   { fill: var(--text-accent); }
-.sc-person { fill: var(--text-secondary); }
-.sc-text   { fill: var(--text-primary); font: 600 17px var(--font-sans); text-anchor: middle; }
-.sc-small  { fill: var(--text-secondary); font: 500 14px var(--font-sans); }
-.sc-alert  { fill: var(--alert-tint); stroke: var(--alert); stroke-width: 2; }
-.sc-alert-text { fill: var(--alert); font: 700 15px var(--font-sans); }
+.sc-bg-a { stop-color: var(--surface-card); }
+.sc-bg-b { stop-color: var(--surface-alt); }
+.section--alt .sc-bg-b { stop-color: var(--surface-page); }
+.sc-dot  { fill: var(--border-strong); opacity: 0.35; }
+.sc-card { fill: var(--surface-card); stroke: var(--border-light); stroke-width: 1; filter: drop-shadow(0 6px 10px rgba(8, 24, 34, 0.12)); }
+.sc-tint { fill: var(--accent-tint); }
+.sc-fill, .sc-badge { fill: var(--action-primary); }
+.sc-badge  { stroke: var(--surface-card); stroke-width: 3; }
+.sc-person { fill: var(--text-accent); }
+.sc-build  { fill: var(--text-accent); }
+.sc-win    { fill: var(--surface-card); }
+.sc-screen { fill: var(--surface-alt); stroke: var(--border-strong); stroke-width: 1.5; }
+.sc-base   { fill: var(--border-strong); }
+.sc-env    { fill: none; stroke: var(--action-on-primary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sc-tick   { fill: none; stroke: var(--action-on-primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.sc-copy   { fill: var(--border-light); }
+.sc-signbox { fill: var(--accent-tint); }
+.sc-text   { fill: var(--text-primary); font: 600 16px var(--font-sans); text-anchor: middle; }
+.sc-left   { text-anchor: start; }
+.sc-toast  { font-size: 15px; }
+.sc-small  { fill: var(--text-secondary); font: 400 13.5px var(--font-sans); }
+.sc-card--alert { stroke: var(--alert); }
+.sc-alert-dot { fill: var(--alert-tint); }
+.sc-bang   { fill: none; stroke: var(--alert); stroke-width: 3; stroke-linecap: round; }
 
-.sc-doc, .sc-hub, .sc-person-g, .sc-link, .sc-mail, .sc-laptop, .sc-on, .sc-alert-g, .sc-review {
+.sc-doc, .sc-hub, .sc-node, .sc-avatar, .sc-laptop, .sc-on, .sc-alert-g, .sc-review {
   transition: opacity 500ms var(--ease-out), transform 700ms var(--ease-out);
   transform-box: fill-box;
   transform-origin: center;
 }
-.sc-sign, .sc-perimeter { transition: stroke-dashoffset 1100ms var(--ease-out); }
+.sc-d1 { --wait: 0ms; }
+.sc-d2 { --wait: 140ms; }
+.sc-d3 { --wait: 280ms; }
+.sc-node, .sc-node * { transition-delay: var(--wait); }
 
 /* Step 1: the agreement is signed. */
-.sc-sign { stroke: var(--text-accent); stroke-dasharray: 1; stroke-dashoffset: 0; }
-.story[data-step="0"] .sc-sign { stroke-dashoffset: 1; }
-.story:not([data-step="0"], [data-step="1"]) .sc-doc { opacity: 0; transform: translateY(-24px) scale(0.7); }
+.sc-sign {
+  fill: none; stroke: var(--text-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1300ms var(--ease-out), opacity 100ms;
+}
+.story[data-step="0"] .sc-sign { stroke-dashoffset: 1; opacity: 0; }
+.story:not([data-step="0"], [data-step="1"]) .sc-doc { opacity: 0; transform: translateY(-24px) scale(0.8); }
 
 /* Step 2: the company and its people appear. */
-.story:is([data-step="0"], [data-step="1"]) :is(.sc-hub, .sc-person-g, .sc-link) { opacity: 0; }
-.story:is([data-step="0"], [data-step="1"]) .sc-hub { transform: scale(0.8); }
-.story:is([data-step="0"], [data-step="1"]) .sc-person-g { transform: translateY(12px); }
-.sc-d1 { transition-delay: 150ms; }
-.sc-d2 { transition-delay: 300ms; }
-.sc-d3 { transition-delay: 450ms; }
+.sc-link { fill: none; stroke: var(--border-strong); stroke-width: 2; transition: opacity 500ms, stroke 700ms; }
+.story:is([data-step="0"], [data-step="1"]) :is(.sc-hub, .sc-node, .sc-link) { opacity: 0; }
+.story:is([data-step="0"], [data-step="1"]) .sc-hub { transform: scale(0.85); }
+.story:is([data-step="0"], [data-step="1"]) .sc-node { transform: translateY(14px); }
+.story[data-step="2"] .sc-avatar { transform: translateX(34px); }
 
-/* Step 3: an email travels to each person and a laptop is ready. */
-.sc-mail { opacity: 0; transform: translate(calc(var(--dx) + 22px), calc(var(--dy) - 46px)); }
-.story:is([data-step="0"], [data-step="1"], [data-step="2"]) .sc-mail { transform: none; }
-.story[data-step="3"] .sc-mail { opacity: 1; }
-.story:is([data-step="0"], [data-step="1"], [data-step="2"]) .sc-laptop { opacity: 0; transform: translateY(10px); }
+/* Step 3: an email follows each line to a person, and their computer appears. */
+.sc-mail { opacity: 0; transition: opacity 300ms; }
+.story[data-step="3"] .sc-mail { opacity: 1; animation: sc-mail 1100ms var(--ease-out) var(--wait) backwards; }
+@keyframes sc-mail {
+  0%   { opacity: 0; transform: translate(var(--dx), -98px); }
+  12%  { opacity: 1; }
+  35%  { transform: translate(var(--dx), -50px); }
+  75%  { transform: translate(0, -50px); }
+  100% { opacity: 1; transform: none; }
+}
+.story:is([data-step="0"], [data-step="1"], [data-step="2"]) .sc-laptop { opacity: 0; transform: translateX(-10px); }
 
 /* Step 4: protection turns on and the perimeter closes. */
-.sc-perimeter { fill: none; stroke: var(--text-accent); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.sc-zone { fill: var(--accent-tint); opacity: 0.45; transition: opacity 900ms; }
+.sc-perimeter {
+  fill: none; stroke: var(--text-accent); stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1300ms var(--ease-out), opacity 200ms;
+}
+.story:is([data-step="4"], [data-step="5"]) .sc-link { stroke: var(--accent-line); }
+.story:is([data-step="0"], [data-step="1"], [data-step="2"], [data-step="3"]) :is(.sc-perimeter, .sc-zone) { opacity: 0; }
 .story:is([data-step="0"], [data-step="1"], [data-step="2"], [data-step="3"]) .sc-perimeter { stroke-dashoffset: 1; }
-.story:is([data-step="0"], [data-step="1"], [data-step="2"], [data-step="3"]) .sc-on { opacity: 0; transform: scale(0.6); }
+.story:is([data-step="0"], [data-step="1"], [data-step="2"], [data-step="3"]) .sc-on { opacity: 0; transform: scale(0.7); }
 
 /* Step 5: a strange sign-in is noticed, and a person looks at it. */
-.story:not([data-step="5"]) .sc-alert-g { opacity: 0; transform: translate(40px, -20px); }
-.story:not([data-step="5"]) .sc-review { opacity: 0; transform: translateY(10px); }
+.story:not([data-step="5"]) .sc-alert-g { opacity: 0; transform: translateX(30px); }
+.story:not([data-step="5"]) .sc-review { opacity: 0; transform: translateX(-30px); }
 .story[data-step="5"] .sc-review { transition-delay: 650ms; }
-
-/* Until the laptops appear, each person stands above their own label. */
-.story[data-step="2"] g.sc-person-g { transform: translateX(46px); }

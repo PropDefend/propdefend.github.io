@@ -43,4 +43,14 @@
     });
   }, { threshold: 0.6 });
   document.querySelectorAll('[data-count]').forEach((el) => facts.observe(el));
+
+  // The portal example fills in when it comes into view.
+  const portals = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      portals.unobserve(e.target);
+      e.target.classList.remove('is-waiting');
+    });
+  }, { threshold: 0.35 });
+  document.querySelectorAll('.portal').forEach((el) => { el.classList.add('is-waiting'); portals.observe(el); });
 })();
