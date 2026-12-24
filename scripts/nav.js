@@ -27,7 +27,7 @@
   });
 
   // Close when transitioning past the mobile breakpoint.
-  const mq = window.matchMedia('(min-width: 901px)');
+  const mq = window.matchMedia('(min-width: 1001px)');
   mq.addEventListener('change', (e) => {
     if (e.matches) setOpen(false);
   });

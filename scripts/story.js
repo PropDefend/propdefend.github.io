@@ -3,11 +3,11 @@
  * the facts up once when they come into view. The page is complete without
  * this script: the scene shows its last step and the facts their numbers.
  */
-(() => {
+window.pdAnimate = (root) => {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!('IntersectionObserver' in window)) return;
 
-  document.querySelectorAll('.story').forEach((story) => {
+  root.querySelectorAll('.story').forEach((story) => {
     const steps = [...story.querySelectorAll('.story__step')];
     const screens = [...story.querySelectorAll('.gv')]; // service pages: one example screen for each step
     const show = (n) => {
@@ -44,7 +44,7 @@
       requestAnimationFrame(tick);
     });
   }, { threshold: 0.6 });
-  document.querySelectorAll('[data-count]').forEach((el) => facts.observe(el));
+  root.querySelectorAll('[data-count]').forEach((el) => facts.observe(el));
 
   // The losses chart and the portal example fill in when they come into view.
   const portals = new IntersectionObserver((entries) => {
@@ -54,5 +54,6 @@
       e.target.classList.remove('is-waiting');
     });
   }, { threshold: 0.2 });
-  document.querySelectorAll('.portal, .growth, .fake, .rise, .rise-self, .people, .grades').forEach((el) => { el.classList.add('is-waiting'); portals.observe(el); });
-})();
+  root.querySelectorAll('.portal, .growth, .fake, .rise, .rise-self, .people, .grades').forEach((el) => { el.classList.add('is-waiting'); portals.observe(el); });
+};
+window.pdAnimate(document);

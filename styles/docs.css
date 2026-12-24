@@ -1,0 +1,66 @@
+/*
+ * Services: one long read with the list of topics beside it. Each topic is
+ * a page of its own; scripts/docs.js adds the next one as the reader nears
+ * the end. Without JavaScript there is a "Next" link.
+ */
+.docs { display: grid; gap: var(--space-5); padding-block: var(--space-6) var(--space-8); }
+.docs__main { min-width: 0; }
+
+.topic { scroll-margin-top: calc(var(--nav-height) + var(--space-5)); }
+.topic + .topic { margin-top: var(--space-9); }
+.topic__head { display: grid; gap: var(--space-5); align-items: center; margin-bottom: var(--space-8); padding: clamp(20px, 4vw, 44px); border-radius: var(--radius-xl); background: var(--surface-dark); color: var(--text-on-dark); }
+.topic__title { margin: 0 0 var(--space-3); font-size: var(--text-h1); letter-spacing: -0.026em; text-wrap: balance; }
+.topic__head p { margin: 0; max-width: 46ch; color: var(--text-on-dark-muted); font-size: var(--text-lede); }
+.topic h2 { scroll-margin-top: calc(var(--nav-height) + var(--space-6)); }
+/* The small picture, in the colours for dark surfaces. */
+.topic__head .mini {
+  --border-strong: #6C8A95; --border-light: #35525D; --surface-card: var(--pd-ink-raised); --action-primary: var(--pd-dark-accent);
+  --action-on-primary: var(--pd-ink); --text-accent: var(--pd-dark-accent); --text-primary: var(--pd-warm-white); --alert: #F2B25C;
+  max-width: 280px;
+}
+@media (min-width: 760px) { .topic__head { grid-template-columns: minmax(0, 1fr) 280px; } }
+@media (max-width: 759px) { .topic__head .mini { display: none; } }
+
+.next { display: block; margin-top: var(--space-8); padding: var(--space-5); border: 1px solid var(--border-light); border-radius: var(--radius-lg); font-weight: 700; font-size: var(--text-h4); }
+.next span { display: block; margin-bottom: var(--space-1); color: var(--text-secondary); font-size: var(--text-small); font-weight: 400; }
+
+/* ── The list ─────────────────────────────────────────────────────── */
+.tree ol { list-style: none; margin: 0; padding: 0; }
+.tree li { margin: 0; }
+.tree__title { margin: 0 0 var(--space-3); font-weight: 700; }
+.tree a { display: block; color: var(--text-secondary); text-decoration: none; line-height: 1.35; }
+.tree a:hover { color: var(--text-accent); }
+.tree__item > a { padding: 9px 12px 9px 14px; border-radius: var(--radius-md); font-weight: 600; font-size: 0.95rem; }
+.tree__item > a[aria-current] { background: var(--accent-tint); color: var(--text-primary); }
+.tree__item > ol { display: none; margin: 4px 0 10px 14px; border-left: 2px solid var(--border-light); }
+.tree__item.is-open > ol { display: block; }
+.tree__item > ol a { padding: 6px 8px 6px 14px; font-size: var(--text-small); }
+.tree__item > ol a.is-here { margin-left: -2px; border-left: 2px solid var(--action-primary); color: var(--text-primary); font-weight: 600; }
+.tree__toggle { display: none; }
+
+@media (min-width: 1100px) {
+  .docs { grid-template-columns: 224px minmax(0, 1fr); gap: 40px; }
+  .tree { position: sticky; top: calc(var(--nav-height) + var(--space-5)); align-self: start; max-height: calc(100vh - var(--nav-height) - var(--space-6)); overflow-y: auto; overscroll-behavior: contain; margin-left: -14px; padding-left: 14px; }
+  .tree__item > a { margin-left: -14px; }
+  .tree__item > ol { margin-left: 2px; }
+  .tree__item.is-open > ol { animation: tree-in 300ms var(--ease-out); }
+}
+@keyframes tree-in { from { opacity: 0; transform: translateY(-6px); } }
+
+/* Phones and tablets: a bar under the menu that opens the list. */
+@media (max-width: 1099px) {
+  .docs { --bar: 48px; padding-top: 0; }
+  .tree.is-ready { position: sticky; top: var(--nav-height); z-index: 5; margin-inline: calc(var(--space-5) * -1); border-bottom: 1px solid var(--border-light); background: var(--surface-page); }
+  .is-ready .tree__toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: var(--bar); padding: 0 var(--space-5); border: 0; background: none; color: var(--text-primary); font: 600 1rem/1.3 var(--font-sans); text-align: left; cursor: pointer; }
+  .tree__toggle svg { flex: none; width: 22px; height: 22px; transition: transform var(--dur-normal); }
+  .tree__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .is-ready .tree__title { display: none; }
+  .is-ready .tree__list { display: none; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - var(--nav-height) - var(--bar) - 40px); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3) var(--space-3) var(--space-5); border-bottom: 1px solid var(--border-light); background: var(--surface-page); box-shadow: var(--shadow-lift); }
+  .is-ready.is-shown .tree__list { display: block; }
+  .tree__item > a { padding-block: 12px; }
+  .tree__item > ol a { padding-block: 10px; }
+  .topic { scroll-margin-top: calc(var(--nav-height) + var(--bar) + var(--space-4)); }
+  .topic h2 { scroll-margin-top: calc(var(--nav-height) + var(--bar) + var(--space-5)); }
+  .docs .guide .story__stage { top: calc(var(--nav-height) + var(--bar)); }
+}
+@media (min-width: 900px) and (max-width: 1099px) { .docs .guide .story__stage { top: calc(var(--nav-height) + 21vh); } }

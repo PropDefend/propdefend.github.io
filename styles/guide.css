@@ -199,17 +199,7 @@
 .sides .is-us svg { color: var(--text-accent-on-dark); }
 @media (min-width: 700px) { .sides { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* ── Services page ────────────────────────────────────────────────── */
-.svcs { display: grid; gap: var(--space-5); }
-@media (min-width: 620px) { .svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1080px) { .svcs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (min-width: 1080px) { .svcs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 620px) and (max-width: 1079px) { .svcs--3 > :last-child { grid-column: 1 / -1; } }
-.svc { position: relative; padding: 0 0 var(--space-5); overflow: hidden; }
-.svc > :not(.svc__pic) { margin-inline: var(--space-5); }
-.svc .card__title { font-size: var(--text-h4); }
-.svc .card__title a::after { content: ""; position: absolute; inset: 0; }
-.svc__pic { margin-bottom: var(--space-5); border-bottom: 1px solid var(--border-light); background: radial-gradient(var(--border-light) 1px, transparent 1.4px) 0 0 / 20px 20px, var(--surface-alt); }
+/* ── Small pictures ────────────────────────────────────────────────── */
 .mini { display: block; width: 100%; height: auto; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .mini__r { stroke: var(--border-strong); stroke-width: 2; }
 .mini__f { fill: var(--action-primary); }
@@ -238,20 +228,12 @@
   .world__arc { animation: draw 1.4s var(--ease-out) 300ms backwards; }
   .double__a { animation: from-left 800ms var(--ease-out) 200ms backwards; }
   .double__b { animation: from-right 800ms var(--ease-out) 200ms backwards; }
+  .mini__run { animation: spin 7s linear infinite; }
+  .mini__arc, .mini__gauge { animation: draw 1.6s var(--ease-out) 300ms backwards; }
   .around__c { animation: gv-in 600ms var(--ease-out) 300ms backwards; }
-  .svc { transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out), border-color 200ms, box-shadow 200ms; }
-  .svc .mini__run { animation: spin 7s linear infinite; }
-  .svcs .mini__gauge, .svcs .mini__arc { transition: stroke-dashoffset 1.4s var(--ease-out) 500ms; }
-  .svcs.is-waiting .mini__gauge, .svcs.is-waiting .mini__arc { stroke-dashoffset: 100; }
-  .svc:hover .mini__arc, .svc:hover .mini__gauge { animation: draw 1.2s var(--ease-out); }
-  .svc:hover .mini__late { animation: gv-in 500ms var(--ease-out); }
-  .svc:hover .mini__r { animation: pulse 900ms var(--ease-out); }
-  .svc:hover .mini__p.is-hit { animation: hop 500ms var(--ease-out) calc(var(--i) * 60ms); }
 }
 @keyframes dash { to { stroke-dashoffset: -13; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes draw { from { stroke-dashoffset: 100; } }
 @keyframes from-left { from { opacity: 0; transform: translateX(-34px); } }
 @keyframes from-right { from { opacity: 0; transform: translateX(34px); } }
-@keyframes pulse { 40% { stroke: var(--action-primary); } }
-@keyframes hop { 40% { fill: var(--text-primary); } }
