@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 150" role="img" aria-label="PropDefend"><title>PropDefend</title><path fill="#FFFFFF" d="M 16 0 H 105 C 120 0 132 12 132 27 V 44 H 53 C 50 44 48 46 48 49 V 123 C 48 127 45 130 41 130 H 15 C 7 130 0 123 0 115 V 16 C 0 7 7 0 16 0 Z"/><path fill="#FFFFFF" d="M 132 44 H 169 C 173 44 176 47 176 51 V 92 C 176 124 150 150 118 150 H 69 C 66 150 63 147 63 144 V 110 C 63 107 66 104 69 104 H 106 C 120 104 132 92 132 78 V 44 Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 150" role="img" aria-label="PropDefend">
+  <title>PropDefend</title>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M0 16 C0 7.163 7.163 0 16 0 L105 0 C119.912 0 132 12.088 132 27 L132 44 L53 44 C50.239 44 48 46.239 48 49 L48 121 C48 124.866 44.866 128 41 128 L16 128 C7.163 128 0 120.837 0 112Z"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M132 44 L169 44 C172.866 44 176 47.134 176 51 L176 92 C176 124.033 150.033 150 118 150 L69 150 C65.134 150 62 146.866 62 143 L62 113 C62 109.134 65.134 106 69 106 L106 106 C120.359 106 132 94.359 132 80Z"/>
+</svg>

@@ -157,13 +157,14 @@
 }
 
 .site-logo img {
-  height: 40px;
+  height: 41px; /* the logo lands on whole pixels at this height */
+  margin-top: 1px; /* keeps it off a half pixel in the 72 px header */
   width: auto;
   display: block;
 }
 
 @media (max-width: 480px) {
-  .site-logo img { height: 34px; }
+  .site-logo img { height: 34px; margin-top: 0; }
 }
 
 .site-nav {
