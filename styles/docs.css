@@ -10,6 +10,7 @@
 .topic + .topic { margin-top: var(--space-9); }
 .topic__head { display: grid; gap: var(--space-5); align-items: center; margin-bottom: var(--space-8); padding: clamp(20px, 4vw, 44px); border-radius: var(--radius-xl); background: var(--surface-dark); color: var(--text-on-dark); }
 .topic__title { margin: 0 0 var(--space-3); font-size: var(--text-h1); letter-spacing: -0.026em; text-wrap: balance; }
+.topic__title .soon { vertical-align: middle; border-color: var(--pd-dark-accent); color: var(--pd-dark-accent); }
 .topic__head p { margin: 0; max-width: 46ch; color: var(--text-on-dark-muted); font-size: var(--text-lede); }
 .topic h2 { scroll-margin-top: calc(var(--nav-height) + var(--space-6)); }
 /* The small picture, in the colours for dark surfaces. */

@@ -237,3 +237,75 @@
 @keyframes draw { from { stroke-dashoffset: 100; } }
 @keyframes from-left { from { opacity: 0; transform: translateX(-34px); } }
 @keyframes from-right { from { opacity: 0; transform: translateX(34px); } }
+
+/* ── Account takeover: one login, many doors ──────────────────────── */
+.hub > div { position: relative; max-width: 420px; margin-inline: auto; }
+.hub .hub__lines { width: 100%; height: auto; color: var(--accent-line); stroke-width: 2.5; stroke-dasharray: 6 7; }
+.hub span { position: absolute; display: flex; align-items: center; gap: 8px; border-radius: var(--radius-md); font-weight: 600; white-space: nowrap; translate: -50% -50%; }
+.hub__mid { left: 50%; top: 50%; padding: 14px 18px; background: var(--action-primary); color: var(--action-on-primary); }
+.hub__n { padding: 9px 12px; border: 1px solid var(--border-light); background: var(--surface-card); box-shadow: var(--shadow-soft); font-size: var(--text-small); }
+.hub__n svg { color: var(--text-accent); }
+.hub__n0 { left: 20%; top: 14%; }
+.hub__n1 { left: 79%; top: 14%; }
+.hub__n2 { left: 22%; top: 86%; }
+.hub__n3 { left: 74%; top: 86%; }
+
+/* ── Paste protection: the number is hidden on the way ────────────── */
+.sift__card { padding: 14px 16px; border: 1px solid var(--border-light); border-radius: var(--radius-lg); background: var(--surface-card); box-shadow: var(--shadow-soft); }
+.sift__card small { color: var(--text-secondary); }
+.sift__card p { margin: 4px 0 0; }
+.sift b { padding: 1px 6px; border-radius: var(--radius-sm); font-variant-numeric: tabular-nums; }
+.sift__raw { background: var(--alert-tint); color: var(--alert); }
+.sift__dots { background: var(--accent-tint); color: var(--text-primary); }
+.sift__gate { display: grid; justify-items: center; }
+.sift__gate i { width: 3px; height: 22px; background: var(--accent-line); }
+.sift__gate span { display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: var(--radius-md); background: var(--action-primary); color: var(--action-on-primary); font-weight: 700; }
+.gv__keys { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); }
+.gv__keys kbd { padding: 4px 10px; border: 1px solid var(--border-strong); border-bottom-width: 3px; border-radius: 6px; background: var(--surface-card); color: var(--text-primary); font: 600 0.85rem var(--font-sans); }
+.gv__ask { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--accent-line); border-top: 4px solid var(--action-primary); border-radius: var(--radius-md); background: var(--surface-card); box-shadow: var(--shadow-lift); }
+.gv__ask small { color: var(--text-secondary); }
+
+/* ── VPN: a tunnel through someone else's Wi-Fi ───────────────────── */
+.tunnel__net { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; color: var(--text-secondary); font-size: var(--text-small); font-weight: 600; }
+.fig .tunnel__net svg { width: 20px; height: 20px; }
+.tunnel__net span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--border-light); }
+.tunnel__net span:first-of-type { margin-left: auto; }
+.tunnel__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+.tunnel__end { z-index: 1; display: grid; justify-items: center; gap: 6px; padding: 14px 10px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--surface-card); box-shadow: var(--shadow-soft); font-size: var(--text-small); font-weight: 600; }
+.fig .tunnel__end svg { width: 28px; height: 28px; color: var(--text-accent); }
+.tunnel__pipe { position: relative; height: 54px; margin-inline: -4px; border-block: 3px solid var(--action-primary); background: var(--accent-tint); overflow: hidden; }
+.tunnel__pipe i { position: absolute; top: 50%; left: calc(18% + var(--i) * 32%); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--action-primary); color: var(--action-on-primary); translate: -50% -50%; }
+.fig .tunnel__pipe svg { width: 17px; height: 17px; }
+.tunnel p { margin: 18px 0 0; text-align: center; font-weight: 600; }
+
+/* ── Quantum: copied now, opened later ────────────────────────────── */
+.later > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(24px, 0.4fr) minmax(0, 1fr); align-items: center; text-align: center; line-height: 1.3; }
+.later__a, .later__b { display: grid; justify-items: center; gap: 12px; align-self: stretch; align-content: start; padding: var(--space-5) 8px; border: 1px solid var(--border-light); border-radius: var(--radius-lg); background: var(--surface-card); }
+.later small { color: var(--text-secondary); }
+.later span { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--accent-tint); color: var(--text-accent); }
+.later__b span { background: var(--alert-tint); color: var(--alert); }
+.later span svg { grid-area: 1 / 1; width: 32px; height: 32px; }
+.later__swap svg:first-child { opacity: 0; }
+.later__line { height: 3px; background: var(--accent-line); overflow: hidden; }
+.later__line i { display: block; height: 100%; background: var(--alert); }
+
+.mini__cut { stroke: var(--alert); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hub__lines path { animation: dash 1.1s linear infinite; }
+  .hub__n { animation: gv-in 500ms var(--ease-out) calc(300ms + var(--i) * 160ms) backwards; }
+  .sift__gate span { animation: gv-pop 600ms var(--ease-out) 700ms backwards; }
+  .sift__gate i { transform-origin: top; animation: grow-down 400ms var(--ease-out) 500ms backwards; }
+  .sift__gate i:last-child { animation-delay: 1200ms; }
+  .sift__card--out { animation: gv-in 500ms var(--ease-out) 1400ms backwards; }
+  .sift__card--out p { animation: gv-in 450ms var(--ease-out) calc(1600ms + var(--i) * 220ms) backwards; }
+  .sift__dots { display: inline-block; animation: gv-pop 600ms var(--ease-out) 2300ms backwards; }
+  .tunnel__pipe i { left: 0; animation: tunnel-run 5.4s linear calc(var(--i) * -1.8s) infinite; }
+  .later__line i { transform-origin: left; animation: gv-grow 1.4s var(--ease-out) 400ms backwards; }
+  .later__swap svg:first-child { animation: lock-gone 1.9s step-end backwards; }
+  .later__swap svg:last-child { animation: gv-pop 600ms var(--ease-out) 1.9s backwards; }
+  .mini__flow { stroke-dasharray: 6 7; animation: dash 1.1s linear infinite; }
+}
+@keyframes tunnel-run { from { left: -10%; } to { left: 110%; } }
+@keyframes grow-down { from { transform: scaleY(0); } }
+@keyframes lock-gone { from { opacity: 1; } to { opacity: 0; } }
