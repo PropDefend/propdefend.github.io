@@ -1,0 +1,60 @@
+/* The old computer behind the footer icon. Loaded only when it is opened. */
+.pc { width: min(860px, calc(100vw - 1.5rem)); max-width: none; max-height: none; margin: auto; padding: 0; overflow: visible; border: 0; background: none; }
+.pc::backdrop { background: rgba(5, 12, 16, 0.82); }
+.pc__case { padding: clamp(12px, 3vw, 30px) clamp(12px, 3vw, 30px) 0; border-radius: 18px 18px 10px 10px; background: linear-gradient(#ddd5bf, #c6bca2 70%, #b1a789); box-shadow: inset 0 2px 0 #f2ecdc, inset 0 -6px 12px rgba(80, 66, 30, 0.35), 0 30px 70px rgba(0, 0, 0, 0.55); }
+.pc__bezel { padding: clamp(10px, 2.4vw, 24px); border-radius: 14px; background: #33312b; box-shadow: inset 0 4px 14px #000, 0 1px 0 #f2ecdc; }
+.pc__screen { position: relative; height: min(56dvh, 460px); padding: clamp(12px, 2.4vw, 22px); overflow: hidden auto; scrollbar-width: none; border-radius: 26px / 20px; background: radial-gradient(ellipse at center, #062414, #020a06 85%); color: #54f08a; font: 500 clamp(12px, 1.7vw, 15.5px) / 1.4 ui-monospace, Consolas, "Courier New", monospace; text-shadow: 0 0 6px color-mix(in srgb, currentColor 55%, transparent); cursor: text; touch-action: pan-y; box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8); }
+.pc__screen:focus { outline: 0; }
+.pc__screen::-webkit-scrollbar { display: none; }
+.pc__screen.is-amber { background: radial-gradient(ellipse at center, #2a1a02, #0d0700 85%); color: #ffb73a; }
+.pc__screen.is-white { background: radial-gradient(ellipse at center, #1a1c1e, #060708 85%); color: #e9eef0; }
+.pc__screen.is-blue { background: radial-gradient(ellipse at center, #1a2fb0, #0b1766 85%); color: #e8ecff; }
+/* The lines of an old tube, fixed over the bezel so they do not scroll. */
+.pc__bezel { position: relative; }
+.pc__bezel::after { content: ""; position: absolute; inset: clamp(10px, 2.4vw, 24px); border-radius: 26px / 20px; background: repeating-linear-gradient(transparent 0 2px, rgba(0, 0, 0, 0.2) 2px 4px), radial-gradient(ellipse at 30% 12%, rgba(255, 255, 255, 0.09), transparent 45%); pointer-events: none; }
+.pc__hud { position: sticky; top: calc(clamp(12px, 2.4vw, 22px) * -1); z-index: 1; margin: 0 0 0.6em; padding: 0.2em 0.6em; background: currentColor; white-space: pre-wrap; text-shadow: none; }
+.pc__hud { background: #54f08a; color: #02140a; font-weight: 700; }
+.is-amber .pc__hud { background: #ffb73a; color: #1c1000; }
+.is-white .pc__hud { background: #e9eef0; color: #101214; }
+.is-blue .pc__hud { background: #e8ecff; color: #0b1766; }
+.pc__hud[hidden], .pc__line[hidden], .pc__fx[hidden] { display: none; }
+.pc__row { min-height: 1.4em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pc__row.is-bright { color: #fff; }
+.pc__row.is-mail { margin: 0.3em 0; padding-left: 0.8em; border-left: 2px solid currentColor; }
+.pc__board { white-space: pre; line-height: 1.12; touch-action: none; }
+.pc__line { position: relative; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pc__prompt { display: inline; margin: 0; color: inherit; font: inherit; }
+.pc__cursor { display: inline-block; width: 0.6em; height: 1.05em; margin-left: 1px; background: currentColor; vertical-align: -0.18em; animation: pc-blink 1.06s steps(1) infinite; }
+.pc__in { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; outline: 0; opacity: 0; font-size: 16px; }
+.pc__fx { position: absolute; left: 0; z-index: 2; pointer-events: none; }
+.pc__front { display: flex; align-items: center; gap: 14px; padding: 14px 4px 16px; color: #4d452f; font-size: 0.85rem; }
+.pc__badge { letter-spacing: 0.02em; }
+.pc__slot { flex: 1; max-width: 190px; height: 8px; margin-left: auto; border-radius: 2px; background: #37342b; box-shadow: inset 0 2px 3px #000, 0 1px 0 #efe8d5; }
+.pc__light { width: 9px; height: 9px; border-radius: 50%; background: #53ff7f; box-shadow: 0 0 8px #53ff7f; }
+.pc__power { min-width: 64px; min-height: 40px; padding: 0 14px; border: 1px solid #8a8064; border-radius: 6px; background: linear-gradient(#efe8d5, #cfc5a9); color: #4d452f; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 2px 0 #8a8064; }
+.pc__power:active { transform: translateY(2px); box-shadow: none; }
+.pc__power:focus-visible { outline: 3px solid #55c9be; outline-offset: 2px; }
+@media (max-width: 600px) { .pc { margin-top: 0.75rem; } .pc__screen { height: 50dvh; } .pc__slot { display: none; } .pc__light { margin-left: auto; } .pc__board { font-size: min(12px, 3.1vw); } }
+
+@keyframes pc-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .pc[open] .pc__screen { animation: pc-on 480ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+  .pc[open] .pc__case { animation: pc-rise 360ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .pc.is-closing .pc__screen, .pc__screen.fx-off { animation: pc-off 320ms ease-in forwards; }
+  .pc__screen.fx-shake { animation: pc-shake 90ms linear infinite; }
+  .pc__screen.fx-wobble { animation: pc-wobble 500ms ease-in-out infinite; }
+  .pc__screen.fx-roll { animation: pc-roll 1200ms ease-in-out; }
+  .pc__screen.fx-noclip { animation: pc-noclip 2400ms ease-in-out; }
+  .pc__screen.fx-rainbow { animation: pc-rainbow 1000ms linear 3; }
+  .pc__screen.fx-gold { filter: sepia(1) saturate(3) brightness(1.2); }
+  .pc__screen.fx-red { background: radial-gradient(ellipse at center, #5a0a0a, #1a0202 85%); color: #ffb3a8; }
+}
+@media (prefers-reduced-motion: reduce) { .pc__cursor { animation: none; } }
+@keyframes pc-rise { from { transform: translateY(24px) scale(0.96); opacity: 0; } }
+@keyframes pc-on { 0% { transform: scale(0.6, 0.004); filter: brightness(8); } 45% { transform: scale(1, 0.006); filter: brightness(6); } 100% { transform: none; filter: none; } }
+@keyframes pc-off { 60% { transform: scale(1, 0.006); filter: brightness(6); } 100% { transform: scale(0, 0.004); filter: brightness(8); } }
+@keyframes pc-shake { 0%, 100% { transform: translate(3px, -2px); } 50% { transform: translate(-3px, 2px); } }
+@keyframes pc-wobble { 0%, 100% { transform: rotate(-2deg) translateY(-4px); } 50% { transform: rotate(2deg) translateY(4px); } }
+@keyframes pc-roll { to { transform: rotate(360deg); } }
+@keyframes pc-noclip { 40%, 60% { transform: translateX(60%); opacity: 0.25; } }
+@keyframes pc-rainbow { to { filter: hue-rotate(360deg); } }

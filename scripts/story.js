@@ -52,5 +52,5 @@
       e.target.classList.remove('is-waiting');
     });
   }, { threshold: 0.35 });
-  document.querySelectorAll('.portal, .growth').forEach((el) => { el.classList.add('is-waiting'); portals.observe(el); });
+  document.querySelectorAll('.portal, .growth, .fake').forEach((el) => { el.classList.add('is-waiting'); portals.observe(el); });
 })();

@@ -40,3 +40,21 @@
     }
   });
 })();
+
+/* The tiny icon in the footer. What it opens is loaded only when it is pressed. */
+(() => {
+  const button = document.querySelector('.console-toggle');
+  if (!button || !window.HTMLDialogElement) return;
+  button.hidden = false;
+  let loading = null;
+  button.addEventListener('click', () => {
+    loading = loading || new Promise((done, fail) => {
+      const s = document.createElement('script');
+      s.src = '/scripts/console.js';
+      s.onload = done;
+      s.onerror = fail;
+      document.head.append(s);
+    });
+    loading.then(() => window.pdConsole.open(button)).catch(() => { loading = null; });
+  });
+})();
