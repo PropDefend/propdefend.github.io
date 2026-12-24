@@ -136,6 +136,18 @@
     ['Sandwich', 'Ask politely, as the administrator.', /^sudo make me a sandwich$/, async () => { await lines(['Okay.', '   .-----------.', '  (_____________)', '  ~~~~~~~~~~~~~~~', '  (_____________)'], 80); }],
     ['Clippy', 'It looks like you are writing a letter.', /^clippy$/, async () => { await lines(['   __', '  /  \\', '  |  |', '  @  @    It looks like you are being phished.', '  || ||   Would you like help?', '  || ||', '  |\\_/|', '  \\___/']); }],
     ['Dial-up', 'The sound of the internet in 1996.', /^(dial ?up|aol|you'?ve got mail|atdt.*)$/, async () => { [440, 480, 1200, 2100, 1650, 980, 2250, 1800, 600].forEach((n, i) => beep(n, 170, i * 180)); await lines(['ATDT 555-0199', 'eeeee-KRRRRR-bong-bong-KSHHHHHHH', 'CONNECT 28800', "You've got mail! (Don't open the attachment.)", '', 'Mom picked up the phone. NO CARRIER'], 550); }],
+    ['The numbers', 'Lost. Six numbers, typed in every 108 minutes. What if you stop?', /^(4[ ,]+8[ ,]+15[ ,]+16[ ,]+23[ ,]+42|hack ?me|dharma)$/, async () => {
+      const run = g.run;
+      await lines(['ACCEPTED.', 'The clock goes back to 108:00.', '...'], 700);
+      await wait(700);
+      await lines(['The clock did not go back to 108:00.', '', 'What did you do?'], 900, 'is-bright');
+      await wait(1100);
+      if (run !== g.run) return;
+      if (!window.pdMeltdown) await new Promise((r) => { const s = document.createElement('script'); s.src = '/scripts/meltdown.js'; s.onload = r; s.onerror = r; document.head.append(s); });
+      if (!window.pdMeltdown) { print('Nothing happened. Lucky you.'); return; }
+      close();
+      setTimeout(() => window.pdMeltdown(), 450);
+    }],
   ];
 
   const secret = async (text) => {

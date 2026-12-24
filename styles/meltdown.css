@@ -1,0 +1,78 @@
+/* The pretend hack (scripts/meltdown.js). Loaded only when the cheat code runs. */
+.md-lock { overflow: hidden; }
+.md-lock body { font-family: var(--font-sans), "Segoe UI Historic", "Noto Sans Egyptian Hieroglyphs"; }
+.md { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background: none; color: var(--text-primary); cursor: default; user-select: none; }
+.md:focus { outline: 0; }
+.md::backdrop { background: none; }
+.md > * { position: absolute; }
+.md p, .md h2 { margin: 0; }
+.md__quit { right: 14px; bottom: 14px; z-index: 9; min-height: 32px; padding: 4px 12px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px; background: rgba(10, 20, 28, 0.72); color: #fff; font: 0.78rem var(--font-sans); cursor: pointer; }
+
+/* The clock */
+.md__clock { top: 16%; left: 50%; display: flex; gap: 5px; padding: 14px; border-radius: 10px; background: #1a1a18; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); translate: -50% 0; }
+.md__clock span { display: grid; place-items: center; width: clamp(40px, 11vw, 64px); height: clamp(58px, 16vw, 92px); border-radius: 5px; background: linear-gradient(#0c0c0c 49%, #000 49% 51%, #161616 51%); color: #f4f1e6; font: 700 clamp(30px, 9vw, 54px)/1 Georgia, "Segoe UI Historic", "Noto Sans Egyptian Hieroglyphs", serif; }
+.md__clock .is-sec { background: linear-gradient(#f2efe4 49%, #aaa 49% 51%, #fffdf4 51%); color: #111; }
+.md__clock span:nth-child(4) { margin-left: 8px; }
+.md__clock.is-out span { background: linear-gradient(#0c0c0c 49%, #000 49% 51%, #161616 51%); color: #e2231a; }
+.md__clock.is-out span:nth-child(even) { background: linear-gradient(#c3160f 49%, #700 49% 51%, #d8211a 51%); color: #0a0a0a; }
+.md__fail { left: 16px; bottom: 50px; margin: 0; color: #e2231a; font: 700 14px/1.35 var(--font-mono); }
+
+/* Error windows */
+.md__win { width: 260px; border: 2px solid; border-color: #fff #5a5a5a #5a5a5a #fff; background: #c8c4bc; color: #111; box-shadow: 4px 6px 18px rgba(0, 0, 0, 0.4); font: 14px/1.4 Tahoma, var(--font-sans); }
+.md__winbar { display: flex; justify-content: space-between; align-items: center; padding: 3px 4px 3px 8px; background: linear-gradient(90deg, #10246c, #7ba0d8); color: #fff; font-weight: 700; }
+.md__winx, .md__winok { display: inline-grid; place-items: center; border: 2px solid; border-color: #fff #5a5a5a #5a5a5a #fff; background: #c8c4bc; color: #111; }
+.md__winx { width: 22px; height: 20px; line-height: 1; }
+.md .md__win p { padding: 14px 12px 10px; }
+.md__winok { margin: 0 0 12px 50%; padding: 2px 24px; translate: -50% 0; }
+
+/* The ransom screen */
+.md__ransom { inset: 0; display: grid; place-items: center; padding: 20px; background: radial-gradient(circle at 50% 35%, #7c0a0a, #1b0000 75%); color: #ffe9e6; text-align: center; font: 1.05rem/1.5 var(--font-mono); }
+.md .md__skull { font-size: clamp(70px, 14vw, 120px); line-height: 1.1; }
+.md__ransom h2 { color: #fff; font: 800 clamp(1.7rem, 6vw, 3.4rem)/1.15 var(--font-mono); letter-spacing: -0.02em; }
+.md__files { min-height: 7.5em; margin: 18px auto; text-align: left; width: fit-content; max-width: 100%; font: 0.95rem/1.5 var(--font-mono); color: #ff9d93; }
+.md .md__pay { font-weight: 700; color: #ffd24a; }
+
+/* Dead */
+.md__dark { inset: 0; display: grid; place-items: center; background: #000; }
+.md__dark i { width: 100%; height: 3px; background: #dff; box-shadow: 0 0 24px #9ff; }
+.md__dead { inset: 0; display: grid; align-content: center; justify-items: center; padding: 24px; background: #f4f5f6; color: #50575e; font: 1rem/1.6 var(--font-sans); }
+.md__dead > div { width: min(480px, 100%); padding-bottom: 12vh; }
+.md__dead svg { fill: none; stroke: #7b848c; stroke-width: 2; }
+.md__dead h2 { margin: 18px 0 8px; color: #22282d; font: 500 1.5rem/1.3 var(--font-sans); letter-spacing: 0; }
+.md__dead small { color: #6b747c; }
+.md__again { display: inline-block; margin-top: 20px; padding: 9px 20px; border-radius: 6px; background: #4a5661; color: #fff; }
+
+/* Help */
+.md__help { z-index: 5; right: 20px; bottom: 62px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 14px; width: min(360px, calc(100vw - 28px)); padding: 18px; border: 1px solid var(--pd-dark-accent); border-radius: 14px; background: #142b3a; color: #f7f7f1; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); font: 0.9rem/1.45 var(--font-sans); }
+.md__help b { display: block; font-size: 1rem; line-height: 1.3; }
+.md__help span { color: #afc2c6; }
+.md__help.is-live b::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: #55c9be; }
+.md__help ul { grid-column: 1 / -1; display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.md__help ul:empty { display: none; }
+.md__help li { display: flex; gap: 10px; margin: 0; }
+.md__help li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 1px; background: var(--icon-check-on-dark) center / 18px no-repeat; }
+.md__mouse { z-index: 6; left: 0; top: 0; pointer-events: none; }
+.md__mouse svg { display: block; fill: #55c9be; stroke: #0b1922; stroke-width: 1.6; stroke-linejoin: round; transform-origin: 6px 3px; transition: transform 110ms; }
+.md__mouse b { position: absolute; left: 24px; top: 24px; padding: 2px 9px; border-radius: 4px 10px 10px 10px; background: #55c9be; color: #0b1922; font: 700 0.78rem/1.5 var(--font-sans); }
+.md__mouse i { position: absolute; left: -12px; top: -14px; width: 36px; height: 36px; border: 3px solid #55c9be; border-radius: 50%; opacity: 0; }
+.md__mouse.is-down svg { transform: scale(0.8); }
+.md__glow { border: 2px solid #55c9be; border-radius: 12px; opacity: 0; pointer-events: none; }
+@media (max-width: 600px) { .md__help { right: 14px; padding: 14px; } .md__help ul { font-size: 0.82rem; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .md__clock { animation: md-fall 700ms cubic-bezier(0.2, 1.2, 0.4, 1); }
+  .md__win { animation: md-pop 160ms ease-out; }
+  .md__skull { animation: md-breathe 2s ease-in-out infinite; }
+  .md__help { animation: md-up 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .md__help li { animation: md-up 320ms ease-out; }
+  .md__help.is-live b::before { animation: md-live 1.6s ease-out infinite; }
+  .md__mouse.is-down i { animation: md-click 420ms ease-out; }
+  .md__glow { animation: md-glow 850ms ease-out; }
+}
+@keyframes md-fall { from { transform: translateY(-60vh) rotate(-8deg); } }
+@keyframes md-pop { from { transform: scale(0.8); opacity: 0; } }
+@keyframes md-breathe { 50% { transform: scale(1.07); } }
+@keyframes md-up { from { transform: translateY(24px); opacity: 0; } }
+@keyframes md-live { from { box-shadow: 0 0 0 0 rgba(85, 201, 190, 0.7); } to { box-shadow: 0 0 0 10px rgba(85, 201, 190, 0); } }
+@keyframes md-click { from { opacity: 1; transform: scale(0.3); } to { opacity: 0; transform: scale(1.3); } }
+@keyframes md-glow { from { opacity: 1; box-shadow: 0 0 26px rgba(85, 201, 190, 0.7); } to { opacity: 0; } }
