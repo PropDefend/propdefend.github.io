@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/layout.css">
   <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/story.css">
+  <link rel="stylesheet" href="/styles/guide.css">
   <script src="/scripts/theme.js"></script>
 </head>
 <body>
@@ -65,13 +67,27 @@
 <h2>Anyone can build an app now</h2>
 <p>Tools like ChatGPT and Claude can turn an idea into a working app in an afternoon: a maintenance tracker, an owner report, a form for applicants. That is good for your business. But an app can work perfectly and still leave its data open to anyone who finds the address.</p>
 <h2>What often goes wrong</h2>
-<ul class="feature-list"><li>The app is on the internet with no sign-in, or one password everyone shares</li><li>One person can see another person’s information by changing a link</li><li>Passwords and keys to other systems are written inside the app</li><li>It holds more resident information than it needs</li><li>Nobody updates it, and nobody has a backup</li></ul>
+<ul class="feature-list tiles tiles--warn rise"><li style="--i:0">The app is on the internet with no sign-in, or one password everyone shares</li><li style="--i:1">One person can see another person’s information by changing a link</li><li style="--i:1">Passwords and keys to other systems are written inside the app</li><li style="--i:2">It holds more resident information than it needs</li><li style="--i:2">Nobody updates it, and nobody has a backup</li></ul>
+</div>
+<section class="guide">
 <h2>How we help</h2>
-<h3>We ask what it does</h3><p>Who uses it, what information goes in, and what other systems it can reach. A list of paint colors needs less care than a list of applicants.</p>
-<h3>We look for the gaps</h3><p>We check how people sign in, who can see what, where the information is kept and how the app’s own passwords are stored.</p>
-<h3>You get a clear list</h3><p>We tell you what to fix first and why, in words you can act on. If you built the app with an AI tool, much of the list can go straight back to it as instructions.</p>
+
+<div class="story">
+<div class="story__stage" aria-hidden="true"><div class="gv-set">
+<div class="gv is-on"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>About your app<small>Example</small></div><div class="gv__body"><p class="gv__say" style="--i:0">Who uses it?</p><p class="gv__say gv__say--me" style="--i:1">Our leasing team.</p><p class="gv__say" style="--i:2">What goes in?</p><p class="gv__say gv__say--me" style="--i:3">Applications.</p><p class="gv__stamp gv__stamp--alert" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/></svg>That needs more care.</p></div></div>
+<div class="gv"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/></svg>What we check<small>Example</small></div><div class="gv__body"><div class="gv__row" style="--i:0"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div>How people sign in</div><span class="gv__tag">Fine</span></div><div class="gv__row gv__row--alert" style="--i:1"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg></span><div>Who can see what</div><span class="gv__tag">Gap</span></div><div class="gv__row" style="--i:2"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><div>Where information is kept</div><span class="gv__tag">Fine</span></div><div class="gv__row gv__row--alert" style="--i:3"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span><div>The app’s own passwords</div><span class="gv__tag">Gap</span></div></div></div>
+<div class="gv"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/></svg>Your list<small>Example</small></div><div class="gv__body"><div class="gv__row gv__row--alert" style="--i:0"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg></span><div>Show people only their own records</div><span class="gv__tag">Fix first</span></div><div class="gv__row" style="--i:1"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span><div>Move passwords out of the app</div><span class="gv__tag">Next</span></div><div class="gv__row" style="--i:2"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><div>Remove details it doesn’t need</div><span class="gv__tag">Then</span></div><p class="gv__stamp" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ready to hand back to your AI tool.</p></div></div>
+</div></div>
+<ol class="story__steps">
+<li class="story__step"><h3>We ask what it does</h3><p>Who uses it, what information goes in, and what other systems it can reach. A list of paint colors needs less care than a list of applicants.</p></li>
+<li class="story__step"><h3>We look for the gaps</h3><p>We check how people sign in, who can see what, where the information is kept and how the app’s own passwords are stored.</p></li>
+<li class="story__step"><h3>You get a clear list</h3><p>We tell you what to fix first and why, in words you can act on. If you built the app with an AI tool, much of the list can go straight back to it as instructions.</p></li>
+</ol>
+</div>
+</section>
+<div class="article">
 <h2>Before you share a new app</h2>
-<ul class="feature-list"><li>Make everyone sign in with their own account, and use 2-step sign-in</li><li>Try it with made-up names first, not real residents</li><li>Never paste a real password into an AI chat</li><li>Decide who will look after it next year</li><li>Ask us to take a look</li></ul>
+<ul class="feature-list tiles rise"><li style="--i:0">Make everyone sign in with their own account, and use 2-step sign-in</li><li style="--i:1">Try it with made-up names first, not real residents</li><li style="--i:1">Never paste a real password into an AI chat</li><li style="--i:2">Decide who will look after it next year</li><li style="--i:2">Ask us to take a look</li></ul>
 <p>No review can promise that an app has no weak spots. It does find the common ones before someone else does.</p>
 <p><a href="/contact/">Tell us about your app</a>.</p>
 </div></div>
@@ -158,5 +174,6 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
   <script src="/scripts/nav.js" defer></script>
+  <script src="/scripts/story.js" defer></script>
 </body>
 </html>

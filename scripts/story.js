@@ -9,9 +9,11 @@
 
   document.querySelectorAll('.story').forEach((story) => {
     const steps = [...story.querySelectorAll('.story__step')];
+    const screens = [...story.querySelectorAll('.gv')]; // service pages: one example screen for each step
     const show = (n) => {
       story.dataset.step = String(n);
       steps.forEach((s, i) => s.classList.toggle('is-current', i === n - 1));
+      screens.forEach((s, i) => s.classList.toggle('is-on', i === n - 1));
     };
     story.dataset.step = '0';
     // A thin band across the screen decides which step is current. It sits
@@ -51,6 +53,6 @@
       portals.unobserve(e.target);
       e.target.classList.remove('is-waiting');
     });
-  }, { threshold: 0.35 });
-  document.querySelectorAll('.portal, .growth, .fake').forEach((el) => { el.classList.add('is-waiting'); portals.observe(el); });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.portal, .growth, .fake, .rise, .people, .grades').forEach((el) => { el.classList.add('is-waiting'); portals.observe(el); });
 })();

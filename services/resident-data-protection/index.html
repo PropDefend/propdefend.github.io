@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/layout.css">
   <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/story.css">
+  <link rel="stylesheet" href="/styles/guide.css">
   <script src="/scripts/theme.js"></script>
 </head>
 <body>
@@ -63,18 +65,34 @@
     <article class="section section--light">
       <div class="container"><div class="article">
 <h2>What counts as resident data?</h2>
-<ul class="feature-list"><li>Names, dates of birth and contact details</li><li>Social Security numbers and copies of IDs from applications</li><li>Bank and card details</li><li>Income and employment documents</li><li>Leases, notices and move-out records</li><li>Household members and emergency contacts</li></ul>
+<ul class="feature-list tiles rise"><li style="--i:0">Names, dates of birth and contact details</li><li style="--i:1">Social Security numbers and copies of IDs from applications</li><li style="--i:1">Bank and card details</li><li style="--i:2">Income and employment documents</li><li style="--i:2">Leases, notices and move-out records</li><li style="--i:3">Household members and emergency contacts</li></ul>
 <h2>Your software is only part of the picture</h2>
 <p>Your property management platform looks after its own systems. But the information also moves through your team’s email, downloads folders, shared drives and personal habits. If someone signs in with a stolen password, the platform may see a normal sign-in.</p>
 <p>That space between your people and your software is what we protect.</p>
+</div>
+<section class="guide">
 <h2>How we help</h2>
-<h3>Who has access</h3><p>We check who has access to AppFolio, so an account that should be gone does not stay open unnoticed.</p>
-<h3>The accounts that hold the files</h3><p>We check Google Workspace or Microsoft 365 for signs of a break-in, and for new apps that are given access to an account.</p>
-<h3>The computers that open them</h3><p>Computers get antivirus and updates, and we check that the drive is encrypted. If an encrypted laptop is stolen, its files are much harder to read.</p>
-<h3>AI chats</h3><p>If someone is about to paste a card or Social Security number into an AI chat, they get a warning first.</p>
-<h3>Passwords and backups</h3><p>A password manager keeps shared logins out of spreadsheets, and cloud backups keep copies of your email and files. See <a href="/pricing/">Pricing</a> for what each plan includes.</p>
+
+<div class="story">
+<div class="story__stage" aria-hidden="true"><div class="gv-set">
+<div class="gv is-on"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg>Who can open AppFolio<small>Example</small></div><div class="gv__body"><div class="gv__row" style="--i:0"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><div>Leasing agent</div><span class="gv__tag">Works here</span></div><div class="gv__row" style="--i:1"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><div>Accountant</div><span class="gv__tag">Works here</span></div><div class="gv__row gv__row--alert" style="--i:2"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><div>Former employee<small>Account still open</small></div><span class="gv__tag">Check</span></div><p class="gv__stamp" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Found, so it can be closed.</p></div></div>
+<div class="gv"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16"/></svg>Account check<small>Example</small></div><div class="gv__body"><div class="gv__row" style="--i:0"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div>Sign-ins</div><span class="gv__tag">Normal</span></div><div class="gv__row" style="--i:1"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><div>Mail rules</div><span class="gv__tag">Normal</span></div><div class="gv__row gv__row--alert" style="--i:2"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16"/></svg></span><div>A new app can read files<small>Added today</small></div><span class="gv__tag">Check</span></div><p class="gv__stamp" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A new app doesn’t go unnoticed.</p></div></div>
+<div class="gv"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>Leasing laptop<small>Example</small></div><div class="gv__body"><div class="gv__row" style="--i:0"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg></span><div>Antivirus</div><span class="gv__tag">On</span></div><div class="gv__row" style="--i:1"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4h-4"/></svg></span><div>Updates</div><span class="gv__tag">Installed</span></div><div class="gv__row" style="--i:2"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><div>Drive</div><span class="gv__tag">Encrypted</span></div><p class="gv__stamp" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>If it is stolen, its files are much harder to read.</p></div></div>
+<div class="gv"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>AI chat<small>Example</small></div><div class="gv__body"><p class="gv__say gv__say--me" style="--i:0">Summarize this application. Social Security number <mark>000-00-0000</mark></p><p class="gv__stamp gv__stamp--alert" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/></svg>Wait. This looks like a Social Security number.</p></div></div>
+<div class="gv"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>Passwords and backups<small>Example</small></div><div class="gv__body"><div class="gv__row" style="--i:0"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span><div>Shared login<small>••••••••••</small></div><span class="gv__tag">In the manager</span></div><div class="gv__meter" style="--w:100%;--i:1"><div>Email<span>Copied</span></div><i></i></div><div class="gv__meter" style="--w:100%;--i:2"><div>Files<span>Copied</span></div><i></i></div><p class="gv__stamp" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No spreadsheet of passwords.</p></div></div>
+</div></div>
+<ol class="story__steps">
+<li class="story__step"><h3>Who has access</h3><p>We check who has access to AppFolio, so an account that should be gone does not stay open unnoticed.</p></li>
+<li class="story__step"><h3>The accounts that hold the files</h3><p>We check Google Workspace or Microsoft 365 for signs of a break-in, and for new apps that are given access to an account.</p></li>
+<li class="story__step"><h3>The computers that open them</h3><p>Computers get antivirus and updates, and we check that the drive is encrypted. If an encrypted laptop is stolen, its files are much harder to read.</p></li>
+<li class="story__step"><h3>AI chats</h3><p>If someone is about to paste a card or Social Security number into an AI chat, they get a warning first.</p></li>
+<li class="story__step"><h3>Passwords and backups</h3><p>A password manager keeps shared logins out of spreadsheets, and cloud backups keep copies of your email and files. See <a href="/pricing/">Pricing</a> for what each plan includes.</p></li>
+</ol>
+</div>
+</section>
+<div class="article">
 <h2>Simple rules for your team</h2>
-<ul class="feature-list"><li>Do not email ID copies or bank details when your software has an upload for them</li><li>Delete downloaded applications when you are finished with them</li><li>Give each person their own login</li><li>Close accounts on the day someone leaves</li></ul>
+<ul class="feature-list tiles rise"><li style="--i:0">Do not email ID copies or bank details when your software has an upload for them</li><li style="--i:1">Delete downloaded applications when you are finished with them</li><li style="--i:1">Give each person their own login</li><li style="--i:2">Close accounts on the day someone leaves</li></ul>
 <p class="note">Privacy laws differ by state, and we don’t give legal advice. Your attorney can tell you which rules apply to you.</p>
 </div></div>
     </article>
@@ -160,5 +178,6 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
   <script src="/scripts/nav.js" defer></script>
+  <script src="/scripts/story.js" defer></script>
 </body>
 </html>

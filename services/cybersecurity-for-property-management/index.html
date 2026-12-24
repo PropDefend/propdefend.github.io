@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/layout.css">
   <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/story.css">
+  <link rel="stylesheet" href="/styles/guide.css">
   <script src="/scripts/theme.js"></script>
 </head>
 <body>
@@ -65,13 +67,27 @@
 <h2>Why property management companies are a target</h2>
 <p>A property management company moves other people’s money and holds other people’s information. In one day, your team may handle rent, owner payouts, vendor invoices, bank details, applications and copies of IDs. Most of it passes through email and a web browser.</p>
 <p>A criminal does not need to break into a building or a server to reach that. One stolen password, or one convincing email to the person who pays invoices, can be enough.</p>
+</div>
+<section class="guide">
 <h2>How attacks usually start</h2>
-<h3>A stolen sign-in</h3><p>Someone types a password into a fake sign-in page, or uses the same password on a site that was breached. The criminal signs in as that person and reads their mail quietly before doing anything.</p>
-<h3>A fake request for money</h3><p>An email that looks like an owner, a vendor or your own manager asks to change bank details or pay an invoice today. The FBI’s <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" target="_blank" rel="noopener noreferrer">2025 Internet Crime Report</a> counted $3.05 billion in reported losses to business email scams.</p>
-<h3>A bad download</h3><p>An attachment or a fake update puts harmful software on a computer. If that person has administrator rights, the software can take over the whole machine.</p>
+
+<div class="story">
+<div class="story__stage" aria-hidden="true"><div class="gv-set">
+<div class="gv is-on"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sign in to your email<small>Example</small></div><div class="gv__body"><div class="gv__field" style="--i:0"><small>Email</small>accounting@yourcompany.com</div><div class="gv__field" style="--i:1"><small>Password</small>•••••••••••</div><p class="gv__stamp gv__stamp--alert" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/></svg>This page was a copy. Someone else has the password now.</p></div></div>
+<div class="gv"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>New message<small>Example</small></div><div class="gv__body"><p class="gv__meta" style="--i:0"><span>From</span> “Your manager”</p><p class="gv__meta" style="--i:1"><span>Subject</span> Invoice</p><p style="--i:2">Please pay this <mark>today</mark>. Note that the <mark>bank details are new</mark>.</p><p class="gv__stamp gv__stamp--alert" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/></svg>It looks like ordinary work. It isn’t.</p></div></div>
+<div class="gv"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>Downloads<small>Example</small></div><div class="gv__body"><div class="gv__meter" style="--w:100%;--i:0"><div>Application form<span>Done</span></div><i></i></div><div class="gv__row gv__row--alert" style="--i:1"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 9h16"/></svg></span><div>It asks to run as administrator</div><span class="gv__tag">Allowed</span></div><p class="gv__stamp gv__stamp--alert" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/></svg>Now it can take over the whole computer.</p></div></div>
+</div></div>
+<ol class="story__steps">
+<li class="story__step"><h3>A stolen sign-in</h3><p>Someone types a password into a fake sign-in page, or uses the same password on a site that was breached. The criminal signs in as that person and reads their mail quietly before doing anything.</p></li>
+<li class="story__step"><h3>A fake request for money</h3><p>An email that looks like an owner, a vendor or your own manager asks to change bank details or pay an invoice today. The FBI’s <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" target="_blank" rel="noopener noreferrer">2025 Internet Crime Report</a> counted $3.05 billion in reported losses to business email scams.</p></li>
+<li class="story__step"><h3>A bad download</h3><p>An attachment or a fake update puts harmful software on a computer. If that person has administrator rights, the software can take over the whole machine.</p></li>
+</ol>
+</div>
+</section>
+<div class="article">
 <h2>What we do about it</h2>
 <p>We use several layers, so that one mistake does not open every door.</p>
-<ul class="feature-list"><li><strong>Accounts:</strong> we check Google Workspace or Microsoft 365 for signs that someone else got in</li><li><strong>Email:</strong> scams and pretenders are caught, and your domain is set up so others cannot easily send as you</li><li><strong>Computers:</strong> antivirus that watches for strange behavior, with a security team behind it day and night</li><li><strong>Updates:</strong> we install them, because old software is an easy way in</li><li><strong>Admin rights:</strong> on company computers, people ask for them when they need them</li><li><strong>People:</strong> short lessons and safe practice scams</li><li><strong>AI tools:</strong> a warning before private information is pasted into a chat</li></ul>
+<ul class="feature-list tiles rise"><li style="--i:0"><strong>Accounts:</strong> we check Google Workspace or Microsoft 365 for signs that someone else got in</li><li style="--i:1"><strong>Email:</strong> scams and pretenders are caught, and your domain is set up so others cannot easily send as you</li><li style="--i:1"><strong>Computers:</strong> antivirus that watches for strange behavior, with a security team behind it day and night</li><li style="--i:2"><strong>Updates:</strong> we install them, because old software is an easy way in</li><li style="--i:2"><strong>Admin rights:</strong> on company computers, people ask for them when they need them</li><li style="--i:3"><strong>People:</strong> short lessons and safe practice scams</li><li style="--i:3"><strong>AI tools:</strong> a warning before private information is pasted into a chat</li></ul>
 <h2>What you keep doing</h2>
 <p>You keep your property management software, your email and your IT company if you have one. We handle security and tell you when something needs your attention.</p>
 </div></div>
@@ -158,5 +174,6 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
   <script src="/scripts/nav.js" defer></script>
+  <script src="/scripts/story.js" defer></script>
 </body>
 </html>

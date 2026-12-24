@@ -1502,7 +1502,7 @@
 }
 
 /* In-depth service pages */
-.article { max-width: 46rem; }
+.article > * { max-width: 46rem; }
 .article h2 { margin: var(--space-7) 0 var(--space-4); font-size: var(--text-h2); }
 .article h2:first-child { margin-top: 0; }
 .article h3 { margin: var(--space-6) 0 var(--space-2); }

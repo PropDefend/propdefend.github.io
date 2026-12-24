@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/layout.css">
   <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/story.css">
+  <link rel="stylesheet" href="/styles/guide.css">
   <script src="/scripts/theme.js"></script>
 </head>
 <body>
@@ -65,11 +67,25 @@
 <h2>What “managed” means</h2>
 <p>Security tools are only useful when someone sets them up, watches them and acts on what they say. Managed security means we do that part. You don’t need to hire a security person or learn a new set of tools.</p>
 <h2>What we look after</h2>
-<ul class="feature-list"><li>Antivirus on Windows, Mac and Linux computers, watched day and night</li><li>Cloud computers and servers on Microsoft Azure, AWS, Google Cloud, Hetzner, DigitalOcean and others</li><li>Software updates</li><li>Drive encryption checks</li><li>Admin rights on company computers</li><li>Google Workspace or Microsoft 365 account monitoring</li><li>Email protection and domain setup</li><li>Staff training and practice scams</li></ul>
+<ul class="feature-list tiles rise"><li style="--i:0">Antivirus on Windows, Mac and Linux computers, watched day and night</li><li style="--i:1">Cloud computers and servers on Microsoft Azure, AWS, Google Cloud, Hetzner, DigitalOcean and others</li><li style="--i:1">Software updates</li><li style="--i:2">Drive encryption checks</li><li style="--i:2">Admin rights on company computers</li><li style="--i:3">Google Workspace or Microsoft 365 account monitoring</li><li style="--i:3">Email protection and domain setup</li><li style="--i:4">Staff training and practice scams</li></ul>
+</div>
+<section class="guide">
 <h2>What happens when something looks wrong</h2>
-<h3>1. We notice</h3><p>A computer behaves strangely, or someone signs in from a place your team never works from.</p>
-<h3>2. A person looks</h3><p>Our team checks what happened. Some alerts turn out to be harmless, like someone travelling.</p>
-<h3>3. We act or call you</h3><p>If it is real, we act on it or contact you and tell you what to do next.</p>
+
+<div class="story">
+<div class="story__stage" aria-hidden="true"><div class="gv-set">
+<div class="gv is-on"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg>Your company<small>Example</small></div><div class="gv__body"><div class="gv__row" style="--i:0"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></span><div>Leasing laptop</div><span class="gv__tag">Normal</span></div><div class="gv__row" style="--i:1"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></span><div>Front desk</div><span class="gv__tag">Normal</span></div><div class="gv__row gv__row--alert" style="--i:2"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><div>Accounting<small>Signed in from a new country</small></div><span class="gv__tag">Unusual</span></div><p class="gv__stamp gv__stamp--alert" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/></svg>Something doesn’t fit.</p></div></div>
+<div class="gv"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>A person is checking<small>Example</small></div><div class="gv__body"><div class="gv__row" style="--i:0"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><div>Who signed in?</div><span class="gv__tag">Checked</span></div><div class="gv__row" style="--i:1"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div>Where from?</div><span class="gv__tag">Checked</span></div><div class="gv__row" style="--i:2"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/></svg></span><div>What did they do next?</div><span class="gv__tag">Checked</span></div><p class="gv__stamp gv__stamp--alert" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.1"/></svg>Not a trip. This one is real.</p></div></div>
+<div class="gv"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>PropDefend and you<small>Example</small></div><div class="gv__body"><p class="gv__say" style="--i:0">Someone else got into the accounting account. We are on it.</p><p class="gv__say gv__say--me" style="--i:1">What do you need from us?</p><p class="gv__say" style="--i:2">Please change this password now. Then we will check the rest.</p><p class="gv__stamp" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>You know what to do next.</p></div></div>
+</div></div>
+<ol class="story__steps">
+<li class="story__step"><h3>1. We notice</h3><p>A computer behaves strangely, or someone signs in from a place your team never works from.</p></li>
+<li class="story__step"><h3>2. A person looks</h3><p>Our team checks what happened. Some alerts turn out to be harmless, like someone travelling.</p></li>
+<li class="story__step"><h3>3. We act or call you</h3><p>If it is real, we act on it or contact you and tell you what to do next.</p></li>
+</ol>
+</div>
+</section>
+<div class="article">
 <h2>Working with your IT company</h2>
 <p>We only do security. Your IT person or company keeps the help desk, printers, network and software.</p>
 <h2>You can look any time</h2>
@@ -162,5 +178,6 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
   <script src="/scripts/nav.js" defer></script>
+  <script src="/scripts/story.js" defer></script>
 </body>
 </html>

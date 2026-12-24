@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="/styles/base.css">
   <link rel="stylesheet" href="/styles/layout.css">
   <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/story.css">
+  <link rel="stylesheet" href="/styles/guide.css">
   <script src="/scripts/theme.js"></script>
 </head>
 <body>
@@ -64,18 +66,35 @@
       <div class="container"><div class="article">
 <h2>What the score tells you</h2>
 <p>It is hard to tell from the outside whether a company is well protected. Your compliance score turns it into a number out of 100 and a grade from A to F. It is in your portal and changes as your protection changes.</p>
+</div>
+<section class="guide">
 <h2>What it measures</h2>
-<h3>2-step sign-in</h3><p>How many of your people need more than a password to get into their account. This counts the most.</p>
-<h3>Computers</h3><p>How many of your computers PropDefend is looking after.</p>
-<h3>Email protection</h3><p>How many of your mailboxes are covered by email security.</p>
-<h3>Domain setup</h3><p>Whether your domain has the SPF, DKIM and DMARC records that make it harder for others to send email as you.</p>
+
+<div class="story">
+<div class="story__stage" aria-hidden="true"><div class="gv-set">
+<div class="gv is-on"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>2-step sign-in<small>Example</small></div><div class="gv__body"><div class="gv__meter" style="--w:85%;--i:0"><div>People with 2-step sign-in<span>17 of 20</span></div><i></i></div><div class="gv__row gv__row--alert" style="--i:1"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><div>3 people left to do</div><span class="gv__tag">Next step</span></div><p class="gv__stamp" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>This counts the most.</p></div></div>
+<div class="gv"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg>Computers<small>Example</small></div><div class="gv__body"><div class="gv__meter" style="--w:100%;--i:0"><div>Looked after by PropDefend<span>22 of 22</span></div><i></i></div><div class="gv__row" style="--i:1"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></span><div>Office computers</div><span class="gv__tag">All</span></div><div class="gv__row" style="--i:2"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div>Remote computers</div><span class="gv__tag">All</span></div></div></div>
+<div class="gv"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email protection<small>Example</small></div><div class="gv__body"><div class="gv__meter" style="--w:95%;--i:0"><div>Mailboxes covered<span>19 of 20</span></div><i></i></div><div class="gv__row" style="--i:1"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div>19 mailboxes</div><span class="gv__tag">Covered</span></div><div class="gv__row gv__row--alert" style="--i:2"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div>A new hire’s mailbox</div><span class="gv__tag">To do</span></div></div></div>
+<div class="gv"><div class="gv__bar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg>Domain setup<small>Example</small></div><div class="gv__body"><div class="gv__row" style="--i:0"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/></svg></span><div>SPF</div><span class="gv__tag">Set</span></div><div class="gv__row" style="--i:1"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg></span><div>DKIM</div><span class="gv__tag">Set</span></div><div class="gv__row" style="--i:2"><span class="gv__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg></span><div>DMARC</div><span class="gv__tag">Set</span></div><p class="gv__stamp" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Harder for others to send as you.</p></div></div>
+</div></div>
+<ol class="story__steps">
+<li class="story__step"><h3>2-step sign-in</h3><p>How many of your people need more than a password to get into their account. This counts the most.</p></li>
+<li class="story__step"><h3>Computers</h3><p>How many of your computers PropDefend is looking after.</p></li>
+<li class="story__step"><h3>Email protection</h3><p>How many of your mailboxes are covered by email security.</p></li>
+<li class="story__step"><h3>Domain setup</h3><p>Whether your domain has the SPF, DKIM and DMARC records that make it harder for others to send email as you.</p></li>
+</ol>
+</div>
+</section>
+<div class="article">
 <p>Points can also come off when someone pastes private information into an AI chat after we warned them.</p>
 <h2>What the grades mean</h2>
-<ul class="plain-list"><li><strong>A:</strong> 90 or more</li><li><strong>B:</strong> 80 to 89</li><li><strong>C:</strong> 70 to 79</li><li><strong>D:</strong> 60 to 69</li><li><strong>F:</strong> below 60</li></ul>
+<ul class="grades"><li style="--i:4"><b style="--h:190px;--mix:100%">A</b>90 to 100</li><li style="--i:3"><b style="--h:160px;--mix:46%">B</b>80 to 89</li><li style="--i:2"><b style="--h:130px;--mix:32%">C</b>70 to 79</li><li style="--i:1"><b style="--h:100px;--mix:20%">D</b>60 to 69</li><li style="--i:0"><b style="--h:70px;--mix:10%">F</b>below 60</li></ul>
 <h2>What to do with it</h2>
-<h3>Fix the next thing</h3><p>The report lists what is holding your score back. A few people turning on 2-step sign-in can move it.</p>
-<h3>Show it to owners</h3><p>You can add a badge with your grade to your email signature. It opens a page on our site that shows your verified score.</p>
-<h3>Answer your insurer</h3><p>Cyber insurance forms ask about things like 2-step sign-in and antivirus. We help you gather the evidence for your answers.</p>
+<div class="cards cards--3 rise">
+<div style="--i:0"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.1M4 12h.1M4 18h.1"/></svg></span><h3>Fix the next thing</h3><p>The report lists what is holding your score back. A few people turning on 2-step sign-in can move it.</p></div>
+<div style="--i:1"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-3 5 3-1.5-7"/></svg></span><h3>Show it to owners</h3><p>You can add a badge with your grade to your email signature. It opens a page on our site that shows your verified score.</p></div>
+<div style="--i:2"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><h3>Answer your insurer</h3><p>Cyber insurance forms ask about things like 2-step sign-in and antivirus. We help you gather the evidence for your answers.</p></div>
+</div>
 <h2>What it is not</h2>
 <p>This is PropDefend’s own measure of your protection. It is not a certification such as SOC 2, and a good grade does not mean a company can’t be attacked. We don’t give legal advice, so ask your attorney which privacy and security rules apply to you.</p>
 </div></div>
@@ -162,5 +181,6 @@
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
   <script src="/scripts/nav.js" defer></script>
+  <script src="/scripts/story.js" defer></script>
 </body>
 </html>

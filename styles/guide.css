@@ -1,0 +1,120 @@
+/*
+ * Service pages: example screens that change as the reader scrolls.
+ * Uses the .story layout (story.css) and scripts/story.js. Each step has
+ * one .gv screen; .is-on marks the one that shows. Without JavaScript the
+ * first screen shows, finished, and everything else is plain page.
+ */
+.guide { margin: var(--space-8) 0; }
+.guide > h2 { margin: 0 0 var(--space-4); font-size: var(--text-h2); }
+.guide > p { max-width: 46rem; margin: 0 0 var(--space-5); }
+.guide .story__stage { padding-block: var(--space-4) var(--space-3); }
+.guide .story__step { min-height: 40vh; padding: var(--space-5) 0 var(--space-5) var(--space-5); border-left: 3px solid var(--border-light); transition: border-color var(--dur-slow); }
+.guide .story__step.is-current { border-color: var(--action-primary); }
+.guide .story__step:last-child { min-height: 20vh; }
+@media (min-width: 900px) {
+  .guide .story { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .guide .story__stage { top: calc(var(--nav-height) + 21vh); padding: 0; }
+  .guide .story__step { min-height: 52vh; padding-block: 0; padding-left: var(--space-6); }
+  .guide .story__step:last-child { min-height: 52vh; }
+}
+
+.gv-set { display: grid; padding: clamp(12px, 3vw, 32px); border: 1px solid var(--border-light); border-radius: var(--radius-xl); background: radial-gradient(var(--border-light) 1px, transparent 1.4px) 0 0 / 22px 22px, var(--surface-alt); }
+.gv { grid-area: 1 / 1; align-self: center; min-width: 0; visibility: hidden; opacity: 0; transform: translateY(16px); border: 1px solid var(--border-light); border-radius: var(--radius-lg); background: var(--surface-card); box-shadow: var(--shadow-lift); font-size: 0.9375rem; line-height: 1.4; transition: opacity 250ms, transform 500ms var(--ease-out), visibility 0s 250ms; }
+.gv.is-on { visibility: visible; opacity: 1; transform: none; transition-delay: 120ms, 120ms, 0s; }
+.gv__bar { display: flex; align-items: center; gap: var(--space-2); padding: 10px 14px; border-bottom: 1px solid var(--border-light); font-weight: 600; }
+.gv__bar svg { flex: none; width: 18px; height: 18px; color: var(--text-accent); }
+.gv__bar small { margin-left: auto; font-size: var(--text-micro); font-weight: 400; color: var(--text-secondary); }
+.gv__body { display: grid; gap: 10px; padding: 14px; }
+.gv p { margin: 0; }
+
+.gv__row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.gv__ico { display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-md); background: var(--accent-tint); color: var(--text-accent); }
+.gv__ico svg, .gv__stamp svg { width: 19px; height: 19px; }
+.gv__row small { display: block; font-size: var(--text-micro); color: var(--text-secondary); }
+.gv__tag { padding: 3px 9px; border-radius: var(--radius-sm); background: var(--accent-tint); color: var(--text-primary); font-size: var(--text-micro); font-weight: 600; white-space: nowrap; }
+.gv__row--alert .gv__ico, .gv__row--alert .gv__tag { background: var(--alert-tint); color: var(--alert); }
+.gv__stamp { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--action-primary); color: var(--action-on-primary); font-weight: 600; }
+.gv__stamp svg { flex: none; }
+.gv__stamp--alert { background: var(--alert-tint); color: var(--alert); }
+.gv__field { padding: 9px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gv__field small { display: block; font-size: var(--text-micro); color: var(--text-secondary); }
+.gv__meta { font-size: var(--text-small); }
+.gv__meta span { color: var(--text-secondary); }
+.gv mark { color: inherit; background: linear-gradient(color-mix(in srgb, var(--alert) 26%, transparent) 0 0) 0 0 / 100% 100% no-repeat; }
+.gv__btn { position: relative; justify-self: start; padding: 8px 14px; border-radius: var(--radius-md); background: var(--action-primary); color: var(--action-on-primary); font-weight: 600; }
+.gv__cursor { position: absolute; left: 72%; top: 55%; width: 24px; height: 24px; fill: var(--text-primary); stroke: var(--surface-card); stroke-width: 1.5; }
+.gv__say { justify-self: start; max-width: 92%; padding: 9px 13px; border-radius: 4px 14px 14px 14px; background: var(--accent-tint); }
+.gv__say--me { justify-self: end; border: 1px solid var(--border-light); border-radius: 14px 4px 14px 14px; background: var(--surface-alt); }
+.gv__meter { display: grid; gap: 6px; }
+.gv__meter > div { display: flex; justify-content: space-between; gap: 12px; }
+.gv__meter span { color: var(--text-secondary); font-size: var(--text-small); }
+.gv__meter > i { height: 8px; border-radius: 4px; background: var(--border-light); overflow: hidden; }
+.gv__meter > i::before { content: ""; display: block; width: var(--w); height: 100%; border-radius: 4px; background: var(--action-primary); transform-origin: left; }
+.gv__meter--alert > i::before { background: var(--alert); }
+.gv__wave { display: flex; align-items: center; gap: 3px; height: 38px; }
+.gv__wave i { flex: 1; max-width: 6px; height: calc(var(--h) * 1%); border-radius: 3px; background: var(--action-primary); }
+
+@media (max-width: 899px) {
+  .gv { font-size: 0.875rem; }
+  .gv__body { gap: 7px; padding: 10px 12px; }
+  .gv__bar { padding: 7px 12px; }
+  .gv__ico { width: 28px; height: 28px; }
+  .gv__row { grid-template-columns: 28px minmax(0, 1fr) auto; gap: 9px; }
+  .gv__stamp { padding: 7px 10px; }
+}
+
+/* What sits in a screen arrives piece by piece. */
+@media (prefers-reduced-motion: no-preference) {
+  .gv.is-on .gv__body > * { animation: gv-in 520ms var(--ease-out) calc(250ms + var(--i, 0) * 200ms) backwards; }
+  .gv.is-on .gv__body > .gv__stamp { animation-name: gv-pop; }
+  .gv.is-on mark { animation: gv-mark 600ms var(--ease-out) 900ms backwards; }
+  .gv.is-on .gv__meter > i::before { animation: gv-grow 900ms var(--ease-out) calc(450ms + var(--i, 0) * 200ms) backwards; }
+  .gv.is-on .gv__cursor { animation: gv-click 1100ms var(--ease-out) 900ms backwards; }
+  .gv.is-on .gv__wave i { animation: gv-wave 900ms ease-in-out calc(var(--n) * -90ms) 5 alternate; }
+}
+@keyframes gv-in { from { opacity: 0; transform: translateY(14px); } }
+@keyframes gv-pop { 0% { opacity: 0; transform: scale(0.86); } 70% { opacity: 1; transform: scale(1.025); } }
+@keyframes gv-mark { from { background-size: 0 100%; } }
+@keyframes gv-grow { from { transform: scaleX(0); } }
+@keyframes gv-click { 0% { opacity: 0; transform: translate(120px, 70px); } 25% { opacity: 1; } 75% { transform: none; } 85% { transform: scale(0.8); } }
+@keyframes gv-wave { from { transform: scaleY(0.35); } }
+
+/* ── Around the scene ─────────────────────────────────────────────── */
+.article > :is(.tiles, .cards, .people-row, .grades) { max-width: none; }
+.tiles, .cards { display: grid; gap: var(--space-4); }
+.article .tiles li { padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + var(--space-6)); border: 1px solid var(--border-light); border-radius: var(--radius-lg); background: var(--surface-card); }
+.article .tiles li::before { left: var(--space-4); top: calc(var(--space-4) + 0.22em); }
+.article .tiles--warn li::before { content: "!"; display: grid; place-items: center; background: var(--alert-tint); color: var(--alert); font-size: 0.8rem; font-weight: 700; line-height: 1; }
+.cards > div { padding: var(--space-5); border: 1px solid var(--border-light); border-radius: var(--radius-lg); background: var(--surface-card); box-shadow: var(--shadow-soft); }
+.cards .icon-tile { margin-bottom: var(--space-4); }
+.article .cards h3 { margin: 0 0 var(--space-2); }
+.article .cards p { margin: 0; color: var(--text-secondary); }
+@media (min-width: 700px) {
+  .tiles, .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.people-row { display: grid; gap: var(--space-6); align-items: center; }
+.people-row > div > p:last-child { margin-bottom: 0; }
+.people { margin: 0; padding: var(--space-5); border: 1px solid var(--border-light); border-radius: var(--radius-xl); background: var(--surface-alt); }
+.people__grid { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: clamp(3px, 0.7vw, 7px); }
+.people__grid svg { width: 100%; height: auto; fill: var(--border-strong); }
+.people__grid .is-hit { fill: var(--action-primary); }
+.people figcaption { margin-top: var(--space-4); color: var(--text-secondary); font-size: var(--text-small); }
+.people strong { display: block; font-size: 2.4rem; line-height: 1.1; color: var(--text-primary); font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) { .people-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); } }
+
+.article .grades { list-style: none; margin: 0 0 var(--space-5); padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: clamp(6px, 1.5vw, 16px); }
+.grades li { margin: 0; text-align: center; font-size: var(--text-small); color: var(--text-secondary); }
+.grades b { display: block; height: var(--h); margin-bottom: var(--space-2); padding-top: 12px; border: 1px solid var(--accent-line); border-bottom-width: 3px; border-radius: var(--radius-md) var(--radius-md) 0 0; background: color-mix(in srgb, var(--action-primary) var(--mix), var(--surface-card)); color: var(--text-primary); font: 700 1.5rem/1.1 var(--font-display); transform-origin: bottom; }
+.grades li:first-child b { background: var(--action-primary); color: var(--action-on-primary); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise > * { transition: opacity 500ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+  .rise.is-waiting > * { opacity: 0; transform: translateY(18px); }
+  .people__grid svg { transition: fill 300ms; transition-delay: calc(var(--i) * 18ms); }
+  .people.is-waiting .is-hit { fill: var(--border-strong); }
+  .grades b { transition: transform 800ms var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
+  .grades.is-waiting b { transform: scaleY(0.1); }
+}
