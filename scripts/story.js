@@ -54,5 +54,5 @@
       e.target.classList.remove('is-waiting');
     });
   }, { threshold: 0.2 });
-  document.querySelectorAll('.portal, .growth, .fake, .rise, .people, .grades').forEach((el) => { el.classList.add('is-waiting'); portals.observe(el); });
+  document.querySelectorAll('.portal, .growth, .fake, .rise, .rise-self, .people, .grades').forEach((el) => { el.classList.add('is-waiting'); portals.observe(el); });
 })();

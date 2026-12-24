@@ -194,12 +194,12 @@
 
 .site-nav__link:hover,
 .site-nav__link:focus-visible,
-.site-nav__link[aria-current="page"] {
+.site-nav__link[aria-current] {
   color: var(--text-accent);
   text-decoration: none;
 }
 
-.site-nav__link[aria-current="page"]::after {
+.site-nav__link[aria-current]::after {
   content: "";
   position: absolute;
   left: 0;
@@ -227,7 +227,7 @@
   font-size: 1.25rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .nav-toggle { display: inline-flex; }
   .site-nav {
     position: absolute;
@@ -261,7 +261,7 @@
     padding: var(--space-3) 0;
     font-size: 1.05rem;
   }
-  .site-nav__link[aria-current="page"]::after { display: none; }
+  .site-nav__link[aria-current]::after { display: none; }
 }
 
 /* ── Hero (home) ─────────────────────────────────────────────────── */
