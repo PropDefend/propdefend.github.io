@@ -374,6 +374,10 @@
   overflow: hidden;
   clip-path: inset(50%);
 }
+/* Less motion asked for: the words fade in place and nothing moves. This has to win over the rule in base.css. */
+@media (prefers-reduced-motion: reduce) {
+  .words__word[data-state] { transform: none; transition: opacity 900ms ease !important; }
+}
 /* On a phone "from" may stand at the end of a line, with the word below it. */
 @media (max-width: 560px) { .hero__title .words { white-space: normal; } .words__word { white-space: nowrap; } }
 

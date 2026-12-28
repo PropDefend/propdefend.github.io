@@ -3,8 +3,8 @@
  * headline, slowly in the footer.
  *
  * The page itself always says "hackers.", so search engines, screen readers and visitors without scripts read a
- * whole sentence. Nothing moves for a visitor who asked their device for less motion, and the words rest while they
- * are under the pointer, out of view, or in a tab nobody is looking at.
+ * whole sentence. For a visitor who asked their device for less motion the words only fade in place, at the slow pace
+ * (components.css). They rest while they are under the pointer, out of view, or in a tab nobody is looking at.
  *
  * To change the words, edit WORDS. Keep each one short: the longest sets the room that is kept free.
  */
@@ -16,7 +16,7 @@
     { selector: '.hero__title em', every: 3200 },
     { selector: '.site-footer__tagline', every: 5000 },
   ];
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const make = (cls, text) => {
     const el = document.createElement('span');
@@ -44,12 +44,14 @@
     line.addEventListener('pointerleave', () => { held = false; });
     new IntersectionObserver((seen) => { inView = seen[seen.length - 1].isIntersecting; }).observe(line);
 
-    setInterval(() => {
+    const turn = () => {
+      setTimeout(turn, calm.matches ? 5000 : every);
       if (!inView || held || document.hidden) return;
       words.forEach((w) => { if (w.dataset.state === 'out') delete w.dataset.state; });
       words[now].dataset.state = 'out';
       now = (now + 1) % words.length;
       words[now].dataset.state = 'in';
-    }, every);
+    };
+    setTimeout(turn, calm.matches ? 5000 : every);
   });
 })();
