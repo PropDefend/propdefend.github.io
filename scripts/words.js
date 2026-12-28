@@ -14,8 +14,8 @@
   const WORDS = [FIRST, 'cybercrime.', 'phishing.', 'cryptojacking.', 'ransomware.', 'payment fraud.', 'stolen logins.', 'scams.', 'malware.'];
   // Milliseconds for each word: when it flies in, and when it only fades.
   const PLACES = [
-    { selector: '.hero__title em', every: 3200, fade: 2000 },
-    { selector: '.site-footer__tagline', every: 5000, fade: 3000 },
+    { selector: '.hero__title em', every: 2700, fade: 2000 },
+    { selector: '.site-footer__tagline', every: 4200, fade: 3000 },
   ];
 
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
