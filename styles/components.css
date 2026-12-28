@@ -1425,6 +1425,8 @@
 .section-head .section-lede { margin-bottom: 0; }
 .section-more { margin: var(--space-6) 0 0; font-weight: 600; }
 .note { font-size: var(--text-small); color: var(--text-secondary); }
+/* The small line under a section: what it covers, what it does not. */
+.article .fineprint { margin-top: var(--space-5); font-size: 0.8125rem; line-height: 1.5; color: var(--text-secondary); }
 
 .split {
   display: grid;
