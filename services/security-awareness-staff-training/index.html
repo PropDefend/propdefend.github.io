@@ -19,14 +19,14 @@
   <meta property="og:url" content="https://propdefend.github.io/services/security-awareness-staff-training/">
   <meta property="og:image" content="https://propdefend.github.io/assets/images/og-home.png">
 
-  <link rel="stylesheet" href="/styles/tokens.css">
-  <link rel="stylesheet" href="/styles/base.css">
-  <link rel="stylesheet" href="/styles/layout.css">
-  <link rel="stylesheet" href="/styles/components.css">
-  <link rel="stylesheet" href="/styles/story.css">
-  <link rel="stylesheet" href="/styles/guide.css">
-  <link rel="stylesheet" href="/styles/docs.css">
-  <script src="/scripts/theme.js"></script>
+  <link rel="stylesheet" href="/styles/tokens.css?v=3cd93579bd">
+  <link rel="stylesheet" href="/styles/base.css?v=3cd93579bd">
+  <link rel="stylesheet" href="/styles/layout.css?v=3cd93579bd">
+  <link rel="stylesheet" href="/styles/components.css?v=3cd93579bd">
+  <link rel="stylesheet" href="/styles/story.css?v=3cd93579bd">
+  <link rel="stylesheet" href="/styles/guide.css?v=3cd93579bd">
+  <link rel="stylesheet" href="/styles/docs.css?v=3cd93579bd">
+  <script src="/scripts/theme.js?v=3cd93579bd"></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
@@ -87,23 +87,29 @@
 <h2 id="training-can-you-spot-the-fake">Can you spot the fake?</h2>
 <p>Here’s a taste of the practice emails we send. Four things in this one are off. Tap the parts that look wrong to you.</p>
 <div class="spot">
+<figure class="spot__mail">
 <div class="fake__mail">
-<p class="fake__row"><span>From</span> Property Portal Support &lt;<b class="spot__hit">help@property-portal-login.example</b>&gt;</p>
-<p class="fake__row"><span>Subject</span> Owner payouts on hold</p>
-<div class="fake__body">
-<p><b class="spot__hit">Dear Customer,</b></p>
-<p>We couldn’t verify your account, so this week’s owner payouts are on hold. <b class="spot__hit">Your access ends in 2 hours</b> if nothing changes.</p>
-<p>To release the payouts, <b class="spot__hit">sign in here with your password and the code from your phone</b>.</p>
-<p>The Support Team</p>
+<p class="spot__subject">Action required: owner payments on hold</p>
+<div class="spot__from"><span class="spot__face" aria-hidden="true">A</span><p><strong>AppFolio Notifications</strong><br><b class="spot__hit">alerts@appfolio.com.notice.example</b></p><span class="spot__time">3:42 PM</span></div>
+<div class="spot__paper">
+<p class="spot__brand">AppFolio Property Manager</p>
+<p><b class="spot__hit">Dear Valued Customer,</b></p>
+<p>We couldn’t verify the bank account used for owner payments. The payments below won’t go out until you confirm it.</p>
+<dl><div><dt>Owner payments</dt><dd>14</dd></div><div><dt>Total</dt><dd>$48,216.90</dd></div><div><dt>Status</dt><dd class="is-held">On hold</dd></div></dl>
+<p><b class="spot__hit">If you don’t confirm by 5:00 PM today, these payments will be canceled.</b></p>
+<p><b class="spot__hit spot__go">Sign in to release payments</b></p>
+<p class="spot__small">You’re getting this email because you’re an administrator on this account.</p>
 </div>
 </div>
+<figcaption>We made this example. It isn’t from AppFolio, and AppFolio has no part in it.</figcaption>
+</figure>
 <div class="spot__side">
 <p class="spot__count" aria-live="polite" hidden></p>
 <ol class="spot__clues">
-<li><strong>The address.</strong> It has the right name in it, but it isn’t the company’s real address.</li>
-<li><strong>The greeting.</strong> A company you work with every day knows your name.</li>
+<li><strong>The address.</strong> It starts with appfolio.com, but the real address is the part at the end.</li>
+<li><strong>The greeting.</strong> The software you use every day knows your name.</li>
 <li><strong>The rush.</strong> A deadline is there to stop you from thinking.</li>
-<li><strong>The link and the code.</strong> With a password and that code, a scammer can get in as you.</li>
+<li><strong>The button.</strong> It opens a copy of the sign-in page, made to collect passwords.</li>
 </ol>
 <button class="btn btn--ghost btn--sm spot__all" type="button" hidden>Show me the rest</button>
 </div>
@@ -238,9 +244,9 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
-  <script src="/scripts/nav.js" defer></script>
-  <script src="/scripts/words.js" defer></script>
-  <script src="/scripts/story.js" defer></script>
-  <script src="/scripts/docs.js" defer></script>
+  <script src="/scripts/nav.js?v=3cd93579bd" defer></script>
+  <script src="/scripts/words.js?v=3cd93579bd" defer></script>
+  <script src="/scripts/story.js?v=3cd93579bd" defer></script>
+  <script src="/scripts/docs.js?v=3cd93579bd" defer></script>
 </body>
 </html>
