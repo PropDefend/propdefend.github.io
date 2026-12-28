@@ -39,7 +39,7 @@
   --surface-dark:        var(--pd-ink);
   --surface-dark-raised: var(--pd-ink-raised);
   --surface-footer:      var(--pd-ink-deep);
-  --surface-header:      rgba(255, 255, 255, 0.94);
+  --surface-header:      #FFFFFF;
 
   /* ── Text ──────────────────────────────────────────────────────── */
   --text-primary:        var(--pd-ink);
@@ -141,7 +141,7 @@
     --surface-dark:        #0B1922;
     --surface-dark-raised: #152C3A;
     --surface-footer:      #08131A;
-    --surface-header:      rgba(16, 34, 46, 0.94);
+    --surface-header:      #10222E;
 
     --text-primary:        var(--pd-warm-white);
     --text-secondary:      #AFC2C6;

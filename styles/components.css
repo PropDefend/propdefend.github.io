@@ -131,9 +131,8 @@
   position: sticky;
   top: 0;
   z-index: var(--z-nav);
+  /* Solid, with no backdrop-filter: a see-through layer can make the logo and the text soft on a Mac. */
   background: var(--surface-header);
-  backdrop-filter: saturate(160%) blur(12px);
-  -webkit-backdrop-filter: saturate(160%) blur(12px);
   border-bottom: 1px solid var(--border-light);
   color: var(--text-primary);
 }
