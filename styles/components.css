@@ -1426,7 +1426,8 @@
 .section-more { margin: var(--space-6) 0 0; font-weight: 600; }
 .note { font-size: var(--text-small); color: var(--text-secondary); }
 /* The small line under a section: what it covers, what it does not. */
-.article .fineprint { margin-top: var(--space-5); font-size: 0.8125rem; line-height: 1.5; color: var(--text-secondary); }
+.article .fineprint, .story__step .fineprint { margin-top: var(--space-5); font-size: 0.8125rem; line-height: 1.5; color: var(--text-secondary); }
+.story__step .fineprint { margin-top: var(--space-2); }
 
 .split {
   display: grid;
