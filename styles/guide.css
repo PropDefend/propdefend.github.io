@@ -399,7 +399,6 @@
   .article .track li { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; text-align: center; }
   .track li:not(:last-child)::after { left: calc(50% + 34px); right: calc(-50% - var(--space-5) + 34px); top: 27px; bottom: auto; border-left: 0; border-top: 3px dotted var(--border-strong); }
 }
-.article .tricks .tricks__tell { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--border-light); color: var(--text-primary); }
 
 .trend .gv__bar { padding: 0 0 12px; }
 .fig.trend svg { width: 100%; height: auto; margin: 14px 0; stroke-linecap: round; stroke-linejoin: round; }
