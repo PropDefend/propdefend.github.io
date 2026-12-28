@@ -1,0 +1,55 @@
+/*
+ * "We protect property management companies from hackers." The last word keeps changing: quicker in the big
+ * headline, slowly in the footer.
+ *
+ * The page itself always says "hackers.", so search engines, screen readers and visitors without scripts read a
+ * whole sentence. Nothing moves for a visitor who asked their device for less motion, and the words rest while they
+ * are under the pointer, out of view, or in a tab nobody is looking at.
+ *
+ * To change the words, edit WORDS. Keep each one short: the longest sets the room that is kept free.
+ */
+
+(() => {
+  const FIRST = 'hackers.';
+  const WORDS = [FIRST, 'cybercrime.', 'phishing.', 'cryptojacking.', 'ransomware.', 'payment fraud.', 'stolen logins.', 'scams.', 'malware.'];
+  const PLACES = [
+    { selector: '.hero__title em', every: 3200 },
+    { selector: '.site-footer__tagline', every: 5000 },
+  ];
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const make = (cls, text) => {
+    const el = document.createElement('span');
+    el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+
+  PLACES.forEach(({ selector, every }) => {
+    const place = document.querySelector(selector);
+    const text = place && place.textContent;
+    if (!text || !text.endsWith('from ' + FIRST)) return;
+
+    // The words lie on top of each other, so the line never changes its width and nothing below it jumps.
+    const slot = make('words__slot');
+    slot.setAttribute('aria-hidden', 'true');
+    const words = WORDS.map((w) => slot.appendChild(make('words__word', w)));
+    const line = make('words', 'from ');
+    line.append(make('words__read', FIRST), slot);
+    place.replaceChildren(text.slice(0, -('from ' + FIRST).length), line);
+
+    let now = 0, inView = false, held = false;
+    words[0].dataset.state = 'in';
+    line.addEventListener('pointerenter', (e) => { held = e.pointerType === 'mouse'; });
+    line.addEventListener('pointerleave', () => { held = false; });
+    new IntersectionObserver((seen) => { inView = seen[seen.length - 1].isIntersecting; }).observe(line);
+
+    setInterval(() => {
+      if (!inView || held || document.hidden) return;
+      words.forEach((w) => { if (w.dataset.state === 'out') delete w.dataset.state; });
+      words[now].dataset.state = 'out';
+      now = (now + 1) % words.length;
+      words[now].dataset.state = 'in';
+    }, every);
+  });
+})();
