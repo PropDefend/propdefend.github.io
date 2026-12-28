@@ -354,10 +354,10 @@
   color: var(--text-accent);
 }
 
-.hero__title .words { --words-time: 450ms; }
+.hero__title .words { --words-time: 520ms; }
 
 /* The changing last word (scripts/words.js), in the headline and in the footer. */
-.words { --words-time: 800ms; white-space: nowrap; }
+.words { --words-time: 1100ms; white-space: nowrap; }
 .words__slot { display: inline-grid; vertical-align: baseline; }
 .words__word {
   grid-area: 1 / 1;

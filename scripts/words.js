@@ -1,6 +1,6 @@
 /*
  * "We protect property management companies from hackers." The last word keeps changing: quicker in the big
- * headline, slower in the footer.
+ * headline, slowly in the footer.
  *
  * The page itself always says "hackers.", so search engines, screen readers and visitors without scripts read a
  * whole sentence. For a visitor who asked their device for less motion the words only fade in place
@@ -12,10 +12,13 @@
 (() => {
   const FIRST = 'hackers.';
   const WORDS = [FIRST, 'cybercrime.', 'phishing.', 'cryptojacking.', 'ransomware.', 'payment fraud.', 'stolen logins.', 'scams.', 'malware.'];
+  // Milliseconds for each word: when it flies in, and when it only fades.
   const PLACES = [
-    { selector: '.hero__title em', every: 2000 },
-    { selector: '.site-footer__tagline', every: 3000 },
+    { selector: '.hero__title em', every: 3200, fade: 2000 },
+    { selector: '.site-footer__tagline', every: 5000, fade: 3000 },
   ];
+
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const make = (cls, text) => {
     const el = document.createElement('span');
@@ -24,7 +27,7 @@
     return el;
   };
 
-  PLACES.forEach(({ selector, every }) => {
+  PLACES.forEach(({ selector, every, fade }) => {
     const place = document.querySelector(selector);
     const text = place && place.textContent;
     if (!text || !text.endsWith('from ' + FIRST)) return;
@@ -49,6 +52,6 @@
       words[now].dataset.state = 'out';
       now = (now + 1) % words.length;
       words[now].dataset.state = 'in';
-    }, every);
+    }, calm ? fade : every);
   });
 })();
