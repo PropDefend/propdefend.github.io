@@ -1708,4 +1708,23 @@
   .fake__clues li:nth-child(3) { transition-delay: 1300ms; }
 }
 .fake.is-waiting mark { background-size: 0 100%; }
+/* Three examples in one place: the highest one sets the height, so nothing below jumps. */
+.fakes { display: grid; gap: var(--space-6); min-width: 0; }
+.fakes.is-ready { gap: var(--space-4); }
+.fakes.is-ready .fake { grid-area: 2 / 1; visibility: hidden; opacity: 0; }
+.fakes.is-ready .fake.is-on { visibility: visible; opacity: 1; }
+.fakes__tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--surface-card); }
+.fakes__tabs button { min-height: 44px; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-sm); background: none; color: var(--text-secondary); font: inherit; font-size: var(--text-small); font-weight: 600; cursor: pointer; }
+.fakes__tabs button:hover { color: var(--text-primary); }
+.fakes__tabs button[aria-pressed="true"] { background: var(--action-primary); color: var(--action-on-primary); }
+.fake__chat .fake__body p { width: fit-content; max-width: 88%; padding: 9px 13px; border-radius: 4px 14px 14px 14px; background: var(--surface-alt); }
+.fake__chat .fake__body .fake__me { margin-left: auto; border-radius: 14px 4px 14px 14px; background: var(--accent-tint); }
+.fake__wave { display: flex; align-items: center; gap: 3px; height: 44px; margin-bottom: var(--space-4); }
+.fake__wave i { flex: 1; max-width: 6px; height: calc(var(--h) * 1%); border-radius: 3px; background: var(--action-primary); }
+@media (prefers-reduced-motion: no-preference) {
+  .fakes.is-ready .fake { transition: opacity 350ms ease, visibility 0s 350ms; }
+  .fakes.is-ready .fake.is-on { transition: opacity 450ms ease 150ms; }
+  .fake.is-on .fake__wave i { animation: fake-wave 900ms ease-in-out calc(var(--n) * -90ms) 8 alternate; }
+}
+@keyframes fake-wave { from { transform: scaleY(0.35); } }
 .fake.is-waiting sup, .fake.is-waiting .fake__clues li { opacity: 0; }

@@ -370,3 +370,57 @@
 @keyframes net-fall { from { top: -10%; } to { top: 110%; } }
 @keyframes net-stop { 0% { left: -10%; opacity: 1; } 45%, 85% { left: calc(100% - 20px); opacity: 1; } 100% { left: calc(100% - 20px); opacity: 0; } }
 @keyframes net-halt { 0% { top: -10%; opacity: 1; } 45%, 85% { top: calc(100% - 20px); opacity: 1; } 100% { top: calc(100% - 20px); opacity: 0; } }
+
+/* ── Training: spot the fake, the practice click, the tricks, the trend ── */
+.article > :is(.spot, .track) { max-width: none; }
+.spot { display: grid; gap: var(--space-5); align-items: start; margin: var(--space-5) 0 var(--space-8); }
+.spot .fake__body p { margin-bottom: var(--space-4); }
+.spot__hit { font-weight: inherit; border-radius: 3px; background: color-mix(in srgb, var(--action-primary) 18%, transparent); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.spot.is-on .spot__hit { background: none; cursor: pointer; }
+.spot.is-on .spot__hit.is-found { background: color-mix(in srgb, var(--alert) 24%, transparent); cursor: default; }
+.spot__hit:focus-visible { outline: 3px solid var(--action-primary); outline-offset: 2px; }
+.article .spot__count { margin: 0 0 var(--space-4); font-weight: 700; font-size: var(--text-h4); }
+.article .spot__clues { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-3); }
+.article .spot__clues li { margin: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--border-light); border-left: 4px solid var(--alert); border-radius: var(--radius-md); background: var(--surface-card); color: var(--text-secondary); }
+.article .spot__clues li[hidden], .spot__all[hidden] { display: none; }
+.spot__clues strong { color: var(--text-primary); }
+@media (min-width: 1000px) { .spot { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-6); } .spot.is-on { min-height: 31rem; } }
+
+.article .track { list-style: none; margin: var(--space-5) 0 var(--space-8); padding: clamp(16px, 3vw, 28px); display: grid; gap: var(--space-5); border: 1px solid var(--border-light); border-radius: var(--radius-xl); background: radial-gradient(var(--border-light) 1px, transparent 1.4px) 0 0 / 22px 22px, var(--surface-alt); }
+.article .track li { position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-4); margin: 0; padding: 0; }
+.article .track li::before { content: none; }
+.track__ico { z-index: 1; display: grid; place-items: center; width: 56px; height: 56px; border: 2px solid var(--accent-line); border-radius: 50%; background: var(--surface-card); color: var(--text-accent); }
+.track__ico svg { width: 26px; height: 26px; }
+.track li:not(:last-child)::after { content: ""; position: absolute; left: 26px; top: 56px; bottom: calc(var(--space-5) * -1); border-left: 3px dotted var(--border-strong); }
+.article .track h3 { margin: 0 0 var(--space-1); }
+.article .track p { margin: 0; color: var(--text-secondary); }
+@media (min-width: 1000px) {
+  .article .track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .article .track li { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; text-align: center; }
+  .track li:not(:last-child)::after { left: calc(50% + 34px); right: calc(-50% - var(--space-5) + 34px); top: 27px; bottom: auto; border-left: 0; border-top: 3px dotted var(--border-strong); }
+}
+.article .tricks .tricks__tell { margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--border-light); color: var(--text-primary); }
+
+.trend .gv__bar { padding: 0 0 12px; }
+.fig.trend svg { width: 100%; height: auto; margin: 14px 0; stroke-linecap: round; stroke-linejoin: round; }
+.trend__grid { stroke: var(--border-light); stroke-width: 1; }
+.trend__up, .trend__down { stroke: var(--action-primary); stroke-width: 4; stroke-dasharray: 100; }
+.trend__down { stroke: var(--alert); }
+.trend__dots { fill: var(--action-primary); stroke: var(--surface-alt); stroke-width: 2; }
+.trend__dots--down { fill: var(--alert); }
+.trend figcaption { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--text-small); font-weight: 600; }
+.trend__key::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 4px; background: var(--action-primary); vertical-align: -2px; }
+.trend__key--down::before { background: var(--alert); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .spot__hit { transition: background-color 250ms; }
+  .spot__clues li { animation: gv-in 450ms var(--ease-out) backwards; }
+  .track__ico { animation: track-turn 8s ease-in-out calc(var(--i) * 2s) infinite; }
+  .trend__up, .trend__down { animation: draw 1.8s var(--ease-out) 300ms backwards; }
+  .trend__dots { animation: gv-in 600ms var(--ease-out) 1.2s backwards; }
+}
+/* Each step lights up in its turn. */
+@keyframes track-turn {
+  0%, 24%, 100% { background: var(--surface-card); color: var(--text-accent); border-color: var(--accent-line); scale: 1; }
+  6%, 18% { background: var(--action-primary); color: var(--action-on-primary); border-color: var(--action-primary); scale: 1.12; }
+}
