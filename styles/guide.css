@@ -309,3 +309,64 @@
 @keyframes tunnel-run { from { left: -10%; } to { left: 110%; } }
 @keyframes grow-down { from { transform: scaleY(0); } }
 @keyframes lock-gone { from { opacity: 1; } to { opacity: 0; } }
+
+/* ── How the travel router and the office firewall work ───────────── */
+.net { margin-block: var(--space-5) var(--space-6); }
+.net p { margin: 18px 0 0; text-align: center; font-weight: 600; }
+.net__row { display: flex; align-items: center; }
+.net__node { z-index: 1; flex: none; display: grid; justify-items: center; gap: 4px; min-width: 104px; padding: 14px 12px; border: 1px solid var(--border-light); border-radius: var(--radius-md); background: var(--surface-card); box-shadow: var(--shadow-soft); font-size: var(--text-small); text-align: center; }
+.net__node small { color: var(--text-secondary); font-size: 0.75rem; }
+.fig .net__node svg { width: 28px; height: 28px; color: var(--text-accent); }
+.net__node.is-ours { border-color: var(--action-primary); background: var(--action-primary); color: var(--action-on-primary); }
+.fig .net__node.is-ours svg { color: inherit; }
+.net__link { position: relative; flex: 1 1 32px; min-width: 32px; height: 30px; overflow: hidden; }
+.net__link::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 3px dotted var(--border-strong); translate: 0 -50%; }
+.net__link i { position: absolute; top: 50%; left: calc(25% + var(--i) * 45%); width: 10px; height: 10px; border-radius: 50%; background: var(--action-primary); translate: -50% -50%; }
+.net__link--tunnel { flex-grow: 4; min-width: 130px; height: 78px; overflow: visible; }
+.net__link--tunnel::before { inset: 12px -4px; border: solid var(--action-primary); border-width: 3px 0; background: var(--accent-tint); translate: none; }
+.net__link--tunnel i { display: grid; place-items: center; left: calc(18% + var(--i) * 32%); width: 30px; height: 30px; color: var(--action-on-primary); }
+.fig .net__link--tunnel i svg { width: 17px; height: 17px; }
+.net__label { position: absolute; inset: auto 0 100%; display: flex; align-items: center; justify-content: center; gap: 6px; color: var(--text-secondary); font-size: var(--text-small); font-weight: 600; white-space: nowrap; }
+.net__link--gate { flex-grow: 3; height: 64px; }
+.net__link--gate i { top: 26%; }
+.net__link--gate::before { top: 26%; }
+.net__link--gate i.is-bad { top: 74%; left: calc(100% - 20px); display: grid; place-items: center; width: 26px; height: 26px; background: var(--alert); color: var(--surface-card); }
+.fig .net__link--gate .is-bad svg { width: 15px; height: 15px; stroke-width: 3; }
+.net__split { position: relative; flex: 3 1 0; display: grid; gap: 14px; padding-left: 26px; }
+/* The two branches leave the firewall as one line. */
+.net__split::before { content: ""; position: absolute; inset: 25% auto 25% 24px; border-left: 3px dotted var(--border-strong); }
+.net__split::after { content: ""; position: absolute; top: 50%; left: 0; width: 24px; border-top: 3px dotted var(--border-strong); }
+.net__split > div { display: flex; align-items: center; }
+.net__split .net__node { flex: 1 1 150px; }
+@media (max-width: 1100px) {
+  .net__row, .net__split > div { flex-direction: column; }
+  .net__row { align-items: center; }
+  .net__link { flex: none; width: 30px; height: 44px; min-width: 0; }
+  .net__link::before { inset: 0 auto 0 50%; border: 0; border-left: 3px dotted var(--border-strong); translate: -50% 0; }
+  .net__link i { left: 50%; top: calc(25% + var(--i) * 45%); }
+  .net__link--tunnel { width: 84px; height: 130px; }
+  .net__link--tunnel::before { inset: -4px 12px; border-width: 0 3px; border-color: var(--action-primary); border-style: solid; translate: none; }
+  .net__link--tunnel i { left: 50%; top: calc(18% + var(--i) * 32%); }
+  .net__label { inset: 50% auto auto calc(100% + 6px); translate: 0 -50%; }
+  .net__link--gate { width: 78px; height: 84px; }
+  .net__link--gate::before { left: 26%; }
+  .net__link--gate i { left: 26%; }
+  .net__link--gate i.is-bad { left: 74%; top: calc(100% - 20px); }
+  .net__split { flex: none; width: 100%; grid-template-columns: 1fr 1fr; gap: 12px; padding: 24px 0 0; }
+  .net__split::before { inset: 22px 25% auto; border: 0; border-top: 3px dotted var(--border-strong); }
+  .net__split::after { top: 0; left: 50%; width: 0; height: 22px; border: 0; border-left: 3px dotted var(--border-strong); translate: -50% 0; }
+  .net__split .net__node { flex: none; width: 100%; min-width: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .net__link i { animation: net-run 3.2s linear calc(var(--i) * -1.6s) infinite; }
+  .net__link--tunnel i { animation-duration: 5.4s; animation-delay: calc(var(--i) * -1.8s); }
+  .net__link--gate i.is-bad { animation: net-stop 4s ease-out infinite; }
+  @media (max-width: 1100px) {
+    .net__link i { animation-name: net-fall; }
+    .net__link--gate i.is-bad { animation-name: net-halt; }
+  }
+}
+@keyframes net-run { from { left: -10%; } to { left: 110%; } }
+@keyframes net-fall { from { top: -10%; } to { top: 110%; } }
+@keyframes net-stop { 0% { left: -10%; opacity: 1; } 45%, 85% { left: calc(100% - 20px); opacity: 1; } 100% { left: calc(100% - 20px); opacity: 0; } }
+@keyframes net-halt { 0% { top: -10%; opacity: 1; } 45%, 85% { top: calc(100% - 20px); opacity: 1; } 100% { top: calc(100% - 20px); opacity: 0; } }
