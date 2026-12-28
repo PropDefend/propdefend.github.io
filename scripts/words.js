@@ -1,9 +1,9 @@
 /*
  * "We protect property management companies from hackers." The last word keeps changing: quicker in the big
- * headline, slowly in the footer.
+ * headline, slower in the footer.
  *
  * The page itself always says "hackers.", so search engines, screen readers and visitors without scripts read a
- * whole sentence. For a visitor who asked their device for less motion the words only fade in place, at the slow pace
+ * whole sentence. For a visitor who asked their device for less motion the words only fade in place
  * (components.css). They rest while they are under the pointer, out of view, or in a tab nobody is looking at.
  *
  * To change the words, edit WORDS. Keep each one short: the longest sets the room that is kept free.
@@ -13,10 +13,9 @@
   const FIRST = 'hackers.';
   const WORDS = [FIRST, 'cybercrime.', 'phishing.', 'cryptojacking.', 'ransomware.', 'payment fraud.', 'stolen logins.', 'scams.', 'malware.'];
   const PLACES = [
-    { selector: '.hero__title em', every: 3200 },
-    { selector: '.site-footer__tagline', every: 5000 },
+    { selector: '.hero__title em', every: 2000 },
+    { selector: '.site-footer__tagline', every: 3000 },
   ];
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const make = (cls, text) => {
     const el = document.createElement('span');
@@ -44,14 +43,12 @@
     line.addEventListener('pointerleave', () => { held = false; });
     new IntersectionObserver((seen) => { inView = seen[seen.length - 1].isIntersecting; }).observe(line);
 
-    const turn = () => {
-      setTimeout(turn, calm.matches ? 5000 : every);
+    setInterval(() => {
       if (!inView || held || document.hidden) return;
       words.forEach((w) => { if (w.dataset.state === 'out') delete w.dataset.state; });
       words[now].dataset.state = 'out';
       now = (now + 1) % words.length;
       words[now].dataset.state = 'in';
-    };
-    setTimeout(turn, calm.matches ? 5000 : every);
+    }, every);
   });
 })();
