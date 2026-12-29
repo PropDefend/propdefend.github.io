@@ -104,6 +104,7 @@
 .sc-small  { fill: var(--text-secondary); font: 400 13.5px var(--font-sans); }
 .sc-card--alert { stroke: var(--alert); }
 .sc-alert-dot { fill: var(--alert-tint); }
+.sc-next   { fill: none; stroke: var(--text-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .sc-bang   { fill: none; stroke: var(--alert); stroke-width: 3; stroke-linecap: round; }
 
 .sc-doc, .sc-hub, .sc-node, .sc-avatar, .sc-laptop, .sc-on, .sc-alert-g, .sc-review {
@@ -155,7 +156,7 @@
 .story:is([data-step="0"], [data-step="1"], [data-step="2"], [data-step="3"]) .sc-perimeter { stroke-dashoffset: 1; }
 .story:is([data-step="0"], [data-step="1"], [data-step="2"], [data-step="3"]) .sc-on { opacity: 0; transform: scale(0.7); }
 
-/* Step 5: a strange sign-in is noticed, and a person looks at it. */
-.story:not([data-step="5"]) .sc-alert-g { opacity: 0; transform: translateX(30px); }
-.story:not([data-step="5"]) .sc-review { opacity: 0; transform: translateX(-30px); }
-.story[data-step="5"] .sc-review { transition-delay: 650ms; }
+/* Step 5: a sign of a hacker in the mailbox is noticed, then the hacker is locked out. */
+.story:not([data-step="5"]) .sc-alert-g { opacity: 0; transform: translateX(-30px); }
+.story:not([data-step="5"]) .sc-review { opacity: 0; transform: translateX(30px); }
+.story[data-step="5"] .sc-review { transition-delay: 900ms; }
