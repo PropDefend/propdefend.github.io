@@ -1752,3 +1752,35 @@
   .veil__bar, .veil__row { padding-inline: var(--space-4); }
   .veil__row { gap: var(--space-2); }
 }
+
+/* ── AI: the private parts blur away before they reach the chat ───── */
+.mask { margin: 0; min-width: 0; }
+.mask > div, .find__card { overflow: hidden; border: 1px solid var(--border-light); border-radius: var(--radius-lg); background: var(--surface-card); box-shadow: var(--shadow-lift); }
+.mask p, .find p { max-width: none; margin: 0; }
+.mask__bar, .find__bar { display: flex; align-items: center; gap: var(--space-2); padding: 12px var(--space-5); border-bottom: 1px solid var(--border-light); background: var(--surface-alt); font-weight: 600; }
+.mask__bar svg { width: 18px; height: 18px; color: var(--text-accent); }
+.mask__bar small, .find__bar small { margin-left: auto; color: var(--text-secondary); font-size: var(--text-micro); font-weight: 400; }
+.mask__body { display: grid; gap: var(--space-4); padding: var(--space-5); }
+.mask__say { justify-self: end; padding: 9px 13px; border-radius: 14px 4px 14px 14px; background: var(--accent-tint); }
+.mask__doc { display: grid; gap: 10px; padding: var(--space-4); border: 1px solid var(--border-light); border-radius: var(--radius-md); }
+.mask__doc p { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: var(--space-3); font-size: var(--text-small); }
+.mask__doc span { color: var(--text-secondary); }
+.mask__doc b { justify-self: start; padding: 0 6px; border-radius: var(--radius-sm); background: var(--accent-tint); font-variant-numeric: tabular-nums; filter: blur(6px); }
+.mask__done { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--action-primary); color: var(--action-on-primary); font-size: var(--text-small); font-weight: 600; }
+.mask__done svg { flex: none; width: 20px; height: 20px; }
+/* What AI is in use comes into focus, one after the other. */
+.find__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 12px var(--space-4); }
+.find__row + .find__row { border-top: 1px solid var(--border-light); }
+.find__row small { display: block; color: var(--text-secondary); font-size: var(--text-micro); }
+.find__row b { padding: 3px 9px; border-radius: var(--radius-sm); background: var(--accent-tint); font-size: var(--text-micro); white-space: nowrap; }
+.find__row.is-new b { background: var(--alert-tint); color: var(--alert); }
+@media (prefers-reduced-motion: no-preference) {
+  .mask:not(.is-waiting) .mask__doc b { transition: filter 900ms ease calc(1500ms + var(--i) * 500ms), background-color 600ms ease calc(1500ms + var(--i) * 500ms); }
+  .mask:not(.is-waiting) .mask__done { transition: opacity 500ms ease 2900ms, transform 600ms var(--ease-out) 2900ms; }
+  .find:not(.is-waiting) .find__row :is(span, b) { transition: filter 800ms ease calc(400ms + var(--i) * 550ms), opacity 600ms ease calc(400ms + var(--i) * 550ms); }
+  .find:not(.is-waiting) .find__row b { transition-delay: calc(800ms + var(--i) * 550ms); }
+  .mask.is-waiting .mask__doc b { background: var(--alert-tint); filter: none; }
+  .mask.is-waiting .mask__done { opacity: 0; transform: translateY(12px); }
+  .find.is-waiting .find__row span { opacity: 0.6; filter: blur(8px); }
+  .find.is-waiting .find__row b { opacity: 0; }
+}

@@ -11,7 +11,7 @@
 
 (() => {
   const FIRST = 'hackers.';
-  const WORDS = [FIRST, 'cybercrime.', 'phishing.', 'cryptojacking.', 'ransomware.', 'payment fraud.', 'stolen logins.', 'scams.', 'malware.'];
+  const WORDS = [FIRST, 'AI attacks.', 'cybercrime.', 'phishing.', 'cryptojacking.', 'ransomware.', 'payment fraud.', 'stolen logins.', 'scams.', 'malware.'];
   // Milliseconds for each word: when it flies in, and when it only fades.
   const PLACES = [
     { selector: '.hero__title em', every: 2700, fade: 2000 },
