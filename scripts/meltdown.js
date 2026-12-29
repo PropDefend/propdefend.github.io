@@ -1,17 +1,16 @@
 /*
  * A cheat code of the old computer (console.js): the page pretends to be
- * hacked, dies, and is put back together by a pretend remote session.
+ * hacked, and is put back together by a pretend remote session.
  *
  * All of it is a show. Nothing is read, saved or sent. Every change to the
- * page has its own undo. Escape, the small button or the pretend "Reload"
- * brings the helper in at once for a quick clean-up; a second press runs
- * every undo right away. The page always ends as it was.
+ * page has its own undo. Escape or the small button brings the helper in at
+ * once for a quick clean-up; a second press runs every undo right away. The page always ends as it was.
  */
 (() => {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = '/styles/meltdown.css?v=3912ae1f32';
+  css.href = '/styles/meltdown.css?v=4c3b18b5eb';
   document.head.append(css);
 
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -158,7 +157,7 @@
       const loose = all('.site-header .btn, .nav-toggle')[0];
       const covers = []; // what lies over the page until the helper takes it away
       const cover = (node) => { covers.push(node); return add(node); };
-      let tilted = false, tinted = false, again = null;
+      let tilted = false, tinted = false, ransom = null;
 
       try {
 
@@ -170,7 +169,7 @@
         const spots = [...k.was].map((c, i) => (c.trim() ? i : -1)).filter((i) => i >= 0);
         const blink = pick(spots);
         k.wrong.set(blink, pick(GLYPHS)); draw(one); await wait(650);
-        k.wrong.delete(blink); draw(one); await wait(1300);
+        k.wrong.delete(blink); draw(one); await wait(800);
         for (let i = 0; i < 4; i += 1) { k.wrong.set(pick(spots), pick(GLYPHS)); draw(one); await wait(620 - i * 90); }
       }
       // 2. The menu.
@@ -186,7 +185,7 @@
       const clock = cover(el('div', 'md__clock'));
       const tiles = [...'00004'].map((c, i) => { const t = el('span', i > 2 ? 'is-sec' : '', c); clock.append(t); return t; });
       const flip = (t, c) => { t.textContent = c; if (!still) t.animate([{ transform: 'rotateX(90deg)' }, { transform: 'none' }], { duration: 220, easing: 'ease-out' }); };
-      for (let s = 3; s >= 0; s -= 1) { await wait(800); flip(tiles[4], String(s)); }
+      for (let s = 3; s >= 0; s -= 1) { await wait(600); flip(tiles[4], String(s)); }
       await wait(700);
       clock.classList.add('is-out');
       for (let i = 0; i < 9; i += 1) { tiles.forEach((t) => { if (i < 3 || Math.random() < 0.5) flip(t, pick(GLYPHS)); }); await wait(230); }
@@ -203,46 +202,28 @@
 
       // 6. Windows. So many windows.
       const say = [['Error', 'Error: no error found.', 0.12, 0.16], ['Keyboard', 'Keyboard not found. Press any key to continue.', 0.5, 0.26], ['Printer', 'Your printer is infected. To be fair, it was always like this.', 0.28, 0.44], ['Update', 'Installing update 1 of 4,815,162,342.', 0.62, 0.56], ['Warning', 'Someone in unit 12 has opened the attachment.', 0.06, 0.62], ['Error', 'The previous error was also an error.', 0.42, 0.1]];
-      for (const s of say) { popup(...s); await wait(440); }
-      await wait(1300);
+      for (const s of say) { popup(...s); await wait(340); }
+      await wait(600);
 
       // 7. The ransom screen.
       document.title = 'YOU HAVE BEEN HACKED';
-      const ransom = cover(el('div', 'md__ransom'));
+      ransom = cover(el('div', 'md__ransom'));
       const box = el('div');
       box.append(el('p', 'md__skull', '☠'), el('h2', '', 'YOU HAVE BEEN HACKED'), el('p', '', 'Your files are encrypted.'));
       const files = el('pre', 'md__files');
       box.append(files);
       ransom.append(box);
-      await wait(1100);
-      for (const f of ['rent_roll.xlsx', 'owner_payouts.xlsx', 'leases_final_FINAL.docx', 'pool_rules.pdf', 'cat_pictures.zip']) { files.textContent += `${f}.locked\n`; await wait(360); }
+      await wait(700);
+      for (const f of ['rent_roll.xlsx', 'owner_payouts.xlsx', 'leases_final_FINAL.docx', 'pool_rules.pdf', 'cat_pictures.zip']) { files.textContent += `${f}.locked\n`; await wait(240); }
       await wait(500);
       box.append(el('p', 'md__pay', 'To get them back, send 4,000 laundry quarters.'));
-      await wait(2600);
-
-      // 8. It dies.
-      const dark = cover(el('div', 'md__dark'));
-      const line = el('i');
-      dark.append(line);
-      line.animate([{ transform: 'scale(1, 260)', opacity: 0.5 }, { transform: 'scale(1, 1)', opacity: 1, offset: 0.5 }, { transform: 'scale(0, 1)', opacity: 1 }], { duration: still ? 1 : 750, easing: 'ease-in', fill: 'forwards' });
-      await wait(1900);
-      ransom.remove(); clock.remove(); fail.remove();
       popups.splice(0, 4).forEach((w) => w.remove());
-      document.title = 'This page can’t be loaded';
-      const dead = cover(el('div', 'md__dead'));
-      const note = el('div');
-      note.innerHTML = '<svg viewBox="0 0 48 48" width="64" height="64" aria-hidden="true"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9"/><path d="M18 24v2M30 24v2M18 36q6-5 12 0"/></svg><h2>This page can’t be loaded</h2><p>The site stopped responding. It may have been hacked, or somebody forgot to push the button.</p><p><small>ERR_IT_WAS_FINE_A_MINUTE_AGO</small></p>';
-      again = el('span', 'md__again', 'Reload');
-      again.addEventListener('click', () => { if (!rescue) stop(); });
-      note.append(again);
-      dead.append(note);
-      dark.remove();
-      await wait(1100);
+      await wait(700);
       } catch (e) {
         if (!hurry || rescue) throw e;
       }
 
-      // 9. Help arrives.
+      // 8. Help arrives, right on top of the ransom screen.
       rescue = true;
       stopped = false;
       quit.textContent = 'Skip';
@@ -252,12 +233,12 @@
       const [state, detail, list] = [help.querySelector('b'), help.querySelector('span'), help.querySelector('ul')];
       state.textContent = 'PropDefend is connecting...';
       detail.textContent = 'Hang on.';
-      await wait(1500);
+      await wait(1300);
       state.textContent = 'PropDefend has remotely connected to your session';
       detail.textContent = 'Sit back. We’ve got this.';
       help.classList.add('is-live');
       const done = async (t) => { const li = el('li', '', t); list.append(li); await wait(260); };
-      await wait(1400);
+      await wait(1100);
       at = [innerWidth * 0.8, innerHeight * 0.96];
       mouse.style.transform = `translate(${at[0]}px, ${at[1]}px)`;
       add(mouse);
@@ -265,9 +246,9 @@
       await go(innerWidth * 0.62, innerHeight * 0.4);
       await wait(350);
       if (covers.some((n) => n.isConnected)) {
-        if (again) { await go(...center(again)); await click(); again.textContent = 'Reloading...'; await wait(900); } else await click();
+        await click();
         covers.forEach((n) => n.remove());
-        await done('Page brought back');
+        await done(ransom ? 'Ransom screen removed' : 'Clock stopped');
         await wait(500);
       }
       document.title = title;
@@ -275,7 +256,7 @@
       for (const w of popups.splice(0)) { await go(...center(w.querySelector('.md__winx'))); await click(); w.remove(); }
       if (windows) await done('Pop-ups closed');
 
-      // 10. Everything goes back where it belongs.
+      // 9. Everything goes back where it belongs.
       if (tinted) {
         await go(innerWidth * 0.3, innerHeight * 0.5); await click();
         move(main, [{ filter: getComputedStyle(main).filter }, { filter: 'hue-rotate(0deg) saturate(1)' }], 1000);
@@ -309,7 +290,7 @@
       await done('Hacker shown the door');
       await wait(900);
 
-      // 11. Goodbye.
+      // 10. Goodbye.
       state.textContent = 'All clear. Remote session ended.';
       detail.textContent = 'It was only a game. The real thing is no fun, so we watch for it day and night.';
       help.classList.remove('is-live');

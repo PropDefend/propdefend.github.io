@@ -50,7 +50,7 @@
   button.addEventListener('click', () => {
     loading = loading || new Promise((done, fail) => {
       const s = document.createElement('script');
-      s.src = '/scripts/console.js?v=3912ae1f32';
+      s.src = '/scripts/console.js?v=4c3b18b5eb';
       s.onload = done;
       s.onerror = fail;
       document.head.append(s);
