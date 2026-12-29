@@ -71,6 +71,32 @@ window.pdAnimate = (root) => {
     setInterval(() => { if (inView && !picked && !busy && !document.hidden) show((now + 1) % list.length); }, 9000);
   });
 
+  // One list, sharp for the team and a blur for a thief. The line moves by itself until the reader takes it.
+  root.querySelectorAll('.veil').forEach((veil) => {
+    const drag = veil.querySelector('.veil__drag');
+    let taken = still, last = 0, turn = 0, frame = 0;
+    const set = (v) => veil.style.setProperty('--x', `${v}%`);
+    const move = (now) => {
+      turn += Math.min(50, now - (last || now)) / 1600;
+      last = now;
+      const v = 52 + 34 * Math.sin(turn);
+      drag.value = String(v);
+      set(v);
+      frame = requestAnimationFrame(move);
+    };
+    const take = () => { taken = true; cancelAnimationFrame(frame); frame = 0; };
+    drag.hidden = false;
+    drag.addEventListener('pointerdown', take);
+    drag.addEventListener('input', () => { take(); set(drag.value); });
+    new IntersectionObserver((seen) => {
+      const inView = seen[seen.length - 1].isIntersecting;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      last = 0;
+      if (inView && !taken) frame = requestAnimationFrame(move);
+    }, { threshold: 0.2 }).observe(veil);
+  });
+
   root.querySelectorAll('.story').forEach((story) => {
     const steps = [...story.querySelectorAll('.story__step')];
     const screens = [...story.querySelectorAll('.gv')]; // service pages: one example screen for each step
