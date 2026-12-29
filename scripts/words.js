@@ -4,7 +4,7 @@
  *
  * The page itself always says "hackers.", so search engines, screen readers and visitors without scripts read a
  * whole sentence. For a visitor who asked their device for less motion the words only fade in place
- * (components.css). They rest while they are under the pointer, out of view, or in a tab nobody is looking at.
+ * (components.css). They rest while they are out of view, or in a tab nobody is looking at.
  *
  * To change the words, edit WORDS. Keep each one short: the longest sets the room that is kept free.
  */
@@ -17,6 +17,7 @@
     { selector: '.hero__title em', every: 2700, fade: 2000 },
     { selector: '.site-footer__tagline', every: 4200, fade: 3000 },
   ];
+  const SOON = 1100;
 
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -40,18 +41,21 @@
     line.append(make('words__read', FIRST), slot);
     place.replaceChildren(text.slice(0, -('from ' + FIRST).length), line);
 
-    let now = 0, inView = false, held = false;
+    let now = 0, inView = false, timer = 0;
     words[0].dataset.state = 'in';
-    line.addEventListener('pointerenter', (e) => { held = e.pointerType === 'mouse'; });
-    line.addEventListener('pointerleave', () => { held = false; });
-    new IntersectionObserver((seen) => { inView = seen[seen.length - 1].isIntersecting; }).observe(line);
-
-    setInterval(() => {
-      if (!inView || held || document.hidden) return;
+    const next = () => {
       words.forEach((w) => { if (w.dataset.state === 'out') delete w.dataset.state; });
       words[now].dataset.state = 'out';
       now = (now + 1) % words.length;
       words[now].dataset.state = 'in';
-    }, calm ? fade : every);
+      timer = setTimeout(next, calm ? fade : every);
+    };
+    // Each time the line comes into view the first change is soon, so a quick visitor sees that the words change.
+    const run = () => {
+      clearTimeout(timer);
+      if (inView && !document.hidden) timer = setTimeout(next, SOON);
+    };
+    new IntersectionObserver((seen) => { inView = seen[seen.length - 1].isIntersecting; run(); }).observe(line);
+    document.addEventListener('visibilitychange', run);
   });
 })();
