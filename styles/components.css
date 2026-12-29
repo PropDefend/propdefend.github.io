@@ -1784,3 +1784,7 @@
   .find.is-waiting .find__row span { opacity: 0.6; filter: blur(8px); }
   .find.is-waiting .find__row b { opacity: 0; }
 }
+
+/* A small asterisk for what is still in testing, and its note at the bottom of the page. */
+.star, .section--dark .star { margin-left: 0.12em; color: inherit; font-size: 0.7em; font-weight: 400; vertical-align: 0.3em; text-decoration: none; opacity: 0.75; }
+.star-note { margin: var(--space-6) 0 0; color: var(--text-secondary); font-size: 0.8125rem; }
