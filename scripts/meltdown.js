@@ -10,7 +10,7 @@
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = '/styles/meltdown.css?v=b025c51e75';
+  css.href = '/styles/meltdown.css?v=1ba54e5186';
   document.head.append(css);
 
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
