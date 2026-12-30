@@ -8,7 +8,7 @@
   const KEY = 'pd-console';
   const css = document.createElement('link');
   css.rel = 'stylesheet';
-  css.href = '/styles/console.css?v=17d9072bba';
+  css.href = '/styles/console.css?v=a346ee1592';
   document.head.append(css);
 
   const dialog = document.createElement('dialog');
@@ -143,7 +143,7 @@
       await lines(['The clock did not go back to 108:00.', '', 'What did you do?'], 900, 'is-bright');
       await wait(1100);
       if (run !== g.run) return;
-      if (!window.pdMeltdown) await new Promise((r) => { const s = document.createElement('script'); s.src = '/scripts/meltdown.js?v=17d9072bba'; s.onload = r; s.onerror = r; document.head.append(s); });
+      if (!window.pdMeltdown) await new Promise((r) => { const s = document.createElement('script'); s.src = '/scripts/meltdown.js?v=a346ee1592'; s.onload = r; s.onerror = r; document.head.append(s); });
       if (!window.pdMeltdown) { print('Nothing happened. Lucky you.'); return; }
       close();
       setTimeout(() => window.pdMeltdown(), 450);

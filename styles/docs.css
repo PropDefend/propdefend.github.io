@@ -51,13 +51,13 @@
 /* Phones and tablets: a bar under the menu that opens the list. */
 @media (max-width: 1099px) {
   .docs { --bar: 48px; padding-top: 0; }
-  .tree.is-ready { position: sticky; top: var(--nav-height); z-index: 5; margin-inline: calc(var(--space-5) * -1); border-bottom: 1px solid var(--border-light); background: var(--surface-page); }
-  .is-ready .tree__toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: var(--bar); padding: 0 var(--space-5); border: 0; background: none; color: var(--text-primary); font: 600 1rem/1.3 var(--font-sans); text-align: left; cursor: pointer; }
+  .js .tree { position: sticky; top: var(--nav-height); z-index: 5; margin-inline: calc(var(--space-5) * -1); border-bottom: 1px solid var(--border-light); background: var(--surface-page); }
+  .js .tree__toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: var(--bar); padding: 0 var(--space-5); border: 0; background: none; color: var(--text-primary); font: 600 1rem/1.3 var(--font-sans); text-align: left; cursor: pointer; }
   .tree__toggle svg { flex: none; width: 22px; height: 22px; transition: transform var(--dur-normal); }
   .tree__toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-  .is-ready .tree__title { display: none; }
-  .is-ready .tree__list { display: none; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - var(--nav-height) - var(--bar) - 40px); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3) var(--space-3) var(--space-5); border-bottom: 1px solid var(--border-light); background: var(--surface-page); box-shadow: var(--shadow-lift); }
-  .is-ready.is-shown .tree__list { display: block; }
+  .js .tree__title { display: none; }
+  .js .tree__list { display: none; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - var(--nav-height) - var(--bar) - 40px); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-3) var(--space-3) var(--space-5); border-bottom: 1px solid var(--border-light); background: var(--surface-page); box-shadow: var(--shadow-lift); }
+  .js .tree.is-shown .tree__list { display: block; }
   .tree__item > a { padding-block: 12px; }
   .tree__item > ol a { padding-block: 10px; }
   .topic { scroll-margin-top: calc(var(--nav-height) + var(--bar) + var(--space-4)); }

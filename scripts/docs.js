@@ -16,8 +16,6 @@
     tree.classList.toggle('is-shown', open);
     toggle.setAttribute('aria-expanded', String(open));
   };
-  tree.classList.add('is-ready');
-  toggle.hidden = false;
   toggle.addEventListener('click', () => show(!tree.classList.contains('is-shown')));
   document.addEventListener('click', (e) => { if (!tree.contains(e.target)) show(false); });
   document.addEventListener('keydown', (e) => {

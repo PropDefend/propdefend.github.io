@@ -7,6 +7,9 @@
  * head, before the page is drawn, so a stored choice does not flash.
  */
 (() => {
+  // Styles that need a script (the services bar on phones) count on this from the first paint.
+  document.documentElement.classList.add('js');
+
   const KEY = 'pd-theme';
   const QUERY = /\(prefers-color-scheme:\s*(dark|light)\)/;
   const device = window.matchMedia('(prefers-color-scheme: dark)');

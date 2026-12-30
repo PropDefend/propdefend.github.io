@@ -60,7 +60,7 @@
   border-color: var(--action-primary);
   color: var(--action-on-primary);
 }
-.story__step h3 { font-size: var(--text-h2); margin-bottom: var(--space-3); }
+.story__step :is(h2, h3) { font-size: var(--text-h2); margin-bottom: var(--space-3); }
 .story__step p { color: var(--text-secondary); font-size: var(--text-lede); margin-bottom: var(--space-3); }
 .story__step p:last-child { margin-bottom: 0; }
 
