@@ -161,8 +161,8 @@
     --accent-tint:  rgba(85, 201, 190, 0.14);
     --accent-line:  rgba(85, 201, 190, 0.5);
     --grid-line:    rgba(247, 247, 241, 0.045);
-    --alert:        #F2B25C;
-    --alert-tint:   #3A2F20;
+    --alert:        #FF9C8F;
+    --alert-tint:   #413E4E;
     --icon-check:   var(--icon-check-on-dark);
   }
 }

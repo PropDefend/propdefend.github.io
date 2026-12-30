@@ -16,7 +16,7 @@
 /* The small picture, in the colours for dark surfaces. */
 .topic__head .mini {
   --border-strong: #6C8A95; --border-light: #35525D; --surface-card: var(--pd-ink-raised); --action-primary: var(--pd-dark-accent);
-  --action-on-primary: var(--pd-ink); --text-accent: var(--pd-dark-accent); --text-primary: var(--pd-warm-white); --alert: #F2B25C;
+  --action-on-primary: var(--pd-ink); --text-accent: var(--pd-dark-accent); --text-primary: var(--pd-warm-white); --alert: #FF9C8F;
   max-width: 280px;
 }
 @media (min-width: 760px) { .topic__head { grid-template-columns: minmax(0, 1fr) 280px; } }
